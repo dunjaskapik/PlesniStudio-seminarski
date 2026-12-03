@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="PlesniStudioBLL/PlesniStudioBLL.csproj" />
+  <Project Path="PlesniStudioDAL/PlesniStudioDAL.csproj" />
+  <Project Path="PlesniStudioMVC/PlesniStudioMVC.csproj" />
+</Solution>
