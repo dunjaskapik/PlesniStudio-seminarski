@@ -233,7 +233,7 @@ namespace PlesniStudioDAL.Migrations
 
                     b.HasIndex("TrenerId");
 
-                    b.ToTable("Grupa");
+                    b.ToTable("Grupe");
                 });
 
             modelBuilder.Entity("PlesniStudioDAL.Entities.PlesniStil", b =>
@@ -308,6 +308,9 @@ namespace PlesniStudioDAL.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<int>("GrupaId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("MaxBrojClanova")
                         .HasColumnType("int");
 
                     b.Property<string>("Napomena")

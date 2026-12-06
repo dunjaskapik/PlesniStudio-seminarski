@@ -1,0 +1,27 @@
+﻿@model IEnumerable<PlesniStudioDAL.Entities.PlesniStil>
+
+@{
+    ViewData["Title"] = "Plesni stilovi";
+}
+
+<h1>Plesni stilovi</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Naziv</th>
+            <th>Opis</th>
+            <th>Aktivan</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var stil in Model)
+        {
+            <tr>
+                <td>@stil.Naziv</td>
+                <td>@stil.Opis</td>
+                <td>@(stil.Aktivan ? "Da" : "Ne")</td>
+            </tr>
+        }
+    </tbody>
+</table>

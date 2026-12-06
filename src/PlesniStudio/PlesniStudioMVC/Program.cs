@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using PlesniStudioBLL.Services;
 using PlesniStudioDAL.Data;
 using PlesniStudioDAL.Entities;
 
@@ -20,6 +21,12 @@ builder.Services.AddIdentity<User, IdentityRole>(options =>
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+builder.Services.AddScoped<PlesniStilService>();
+builder.Services.AddScoped<GrupaService>();
+builder.Services.AddScoped<TreningService>();
+builder.Services.AddScoped<PrijavaNaTreningService>();
+builder.Services.AddScoped<ClanarinaService>();
 
 var app = builder.Build();
 

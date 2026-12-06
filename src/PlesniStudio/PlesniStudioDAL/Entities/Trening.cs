@@ -21,6 +21,10 @@ public class Trening
     [MaxLength(500)]
     public string? Napomena { get; set; }
 
+   
+    [Range(1, 200)]
+    public int MaxBrojClanova { get; set; } = 20;
+
     public int GrupaId { get; set; }
     public Grupa Grupa { get; set; } = null!;
 

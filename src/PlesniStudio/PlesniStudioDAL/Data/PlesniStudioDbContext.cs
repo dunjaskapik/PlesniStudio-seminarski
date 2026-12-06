@@ -10,7 +10,7 @@ public class PlesniStudioDbContext : IdentityDbContext<User>
         : base(options) { }
 
     public DbSet<PlesniStil> PlesniStilovi => Set<PlesniStil>();
-    public DbSet<Grupa>Grupa => Set<Grupa>();
+    public DbSet<Grupa>Grupe => Set<Grupa>();
     public DbSet<Trening>Treninzi => Set<Trening>();
     public DbSet<PrijavaNaTrening> PrijaveNaTrening => Set<PrijavaNaTrening>();
     public DbSet<Clanarina> Clanarine => Set<Clanarina>();
