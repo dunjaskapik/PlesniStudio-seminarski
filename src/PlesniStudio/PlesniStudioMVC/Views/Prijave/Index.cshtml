@@ -1,0 +1,35 @@
+@model IEnumerable<PlesniStudioDAL.Entities.PrijavaNaTrening>
+
+@{
+    ViewData["Title"] = "Prijave na trening";
+}
+
+<h1>Prijave na trening</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nova prijava</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Član</th>
+            <th>Grupa</th>
+            <th>Trening</th>
+            <th>Vreme prijave</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var prijava in Model)
+        {
+            <tr>
+                <td>@(prijava.Clan is not null ? $"{prijava.Clan.Ime} {prijava.Clan.Prezime}".Trim() : prijava.ClanId)</td>
+                <td>@prijava.Trening?.Grupa?.Naziv</td>
+                <td>@(prijava.Trening is not null ? $"{prijava.Trening.DatumVremePocetka:dd.MM.yyyy HH:mm} ({prijava.Trening.Sala})" : "")</td>
+                <td>@prijava.VremePrijave.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@prijava.Status</td>
+            </tr>
+        }
+    </tbody>
+</table>

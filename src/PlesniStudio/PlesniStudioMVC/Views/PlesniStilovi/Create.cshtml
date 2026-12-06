@@ -1,0 +1,31 @@
+﻿@model PlesniStudioDAL.Entities.PlesniStil
+
+@{
+    ViewData["Title"] = "Novi plesni stil";
+}
+
+<h1>Novi plesni stil</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Naziv" class="form-label"></label>
+            <input asp-for ="Naziv" class="form-control"/>
+            <span asp-validation-for="Naziv" class=""text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Opis" class="form-label"></label>
+            <textarea asp-for="Opis" class=""form-control" rows="3"></textarea>
+            <span asp-validation-for="Opis" class="text-danger"></span>
+        </div>
+
+        <div class="form-check mb-3">
+            <input asp-for="Aktivan" class="form-check-input"/>
+            <label asp-for="Aktivan" class=""form-check-label"></label>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Sačuvaj</button>
+        <a asp-action="Index" class="btn btn-secondary">Nazad</a>
+</form>

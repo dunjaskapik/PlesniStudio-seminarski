@@ -1,0 +1,57 @@
+﻿@model PlesniStudioDAL.Entities.Grupa
+@{
+    ViewData["Title"] = "Nova grupa";
+}
+<h1>Nova grupa</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="Naziv" class="form-label"></label>
+        <input asp-for="Naziv" class="form-control" />
+        <span asp-validation-for="Naziv" class="text-danger"></span>
+    </div>
+
+    <div class=""mb-3">
+        <label asp-for="PlesniStilId" class="form-label">Plesni stil</label>
+        <select asp-for="PlesniStilId" asp-items="ViewBag.PlesniStilovi" class="form-select">
+            <option value="">--Izaberi stil--</option>
+        </select>
+        <span asp-validation-for="PlesniStilId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="TrenerId" class="form-label">Trener</label>
+        <select asp-for="TrenerId" asp-items="ViewBag.Treneri" class="form-select">
+            <option value="">--Izaberi trenera--</option>
+        </select>
+        <span asp-validation-for="TrenerId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="MaxKapacitet" class="form-label"></label>
+        <input asp-for="MaxKapacitet" class="form-control" />
+        <span asp-validation-for="MaxKapacitet" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="MesecnaCena" class="form-label"></label>
+        <input asp-for="MesecnaCena" class="form-control" />
+        <span asp-validation-for="MesecnaCena" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Opis" class="form-label"></label>
+        <textarea asp-for="Opis" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Opis" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="Aktivna" class="form-check-input" />
+        <label asp-for ="Aktivna" class="form-check-label"></label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Sačuvaj</button>
+    <a asp-action="Index" class="btn btn-secondary">Nazad</a>
+</form>

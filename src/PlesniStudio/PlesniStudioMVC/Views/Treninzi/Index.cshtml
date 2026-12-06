@@ -1,0 +1,35 @@
+@model IEnumerable<PlesniStudioDAL.Entities.Trening>
+
+@{
+    ViewData["Title"] = "Treninzi";
+}
+
+<h1>Treninzi</h1>
+
+<p>
+    <abbr asp-action="Create" class="btn btn-primary">Novi Trening</abbr>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Datum i vreme</th>
+            <th>Grupa</th>
+            <th>Plesni stil</th>
+            <th>Sala</th>
+            <th>Maksimalan broj članova</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var trening in Model)
+        {
+            <tr>
+                <td>@trening.DatumVremePocetka.ToString("dd.MM.yyyy HH:mm")</td>
+                <td>@trening.Grupa?.Naziv</td>
+                <td>@trening.Grupa?.PlesniStil?.Naziv</td>
+                <td>@trening.Sala</td>
+                <td>@trening.MaxBrojClanova</td>
+            </tr>
+        }
+    </tbody>
+</table>

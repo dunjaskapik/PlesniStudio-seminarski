@@ -1,0 +1,42 @@
+﻿@model PlesniStudioDAL.Entities.Trening
+
+@{
+    ViewData["Title"] = "Novi trening";
+    var grupe = ViewBag.Grupe as SelectList;
+}
+
+<h1>Novi trening</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="GrupaId" class="form-label">Grupa</label>
+        <select asp-for="GrupaId" asp-items="grupe" class="form-select">
+            <option value="">--Izaberi grupu--</option>
+        </select>
+        <span asp-validation-for="GrupaId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DatumVremePocetka" class="form-label"></label>
+        <input asp-for="DatumVremePocetka" type="datetime-local" class="form-control" />
+        <span asp-validation-for="DatumVremePocetka" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Sala" class="form-label"></label>
+        <input asp-for="Sala" class="form-control" />
+        <span asp-validation-for="Sala" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="MaxBrojClanova" class="form-label"></label>
+        <input asp-for="MaxBrojClanova" class="form-control" />
+        <span asp-validation-for="MaxBrojClanova" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Sačuvaj</button>
+    <a asp-action="Index" class="btn btn-secondary">Nazad</a>
+
+ </form>

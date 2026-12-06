@@ -1,0 +1,56 @@
+﻿@model PlesniStudioDAL.Entities.Clanarina
+
+@{
+    ViewData["Title"] = "Nova članarina";
+    var clanovi = ViewBag.Clanovi as SelectList;
+    var grupe = ViewBag.Grupe as SelectList;
+
+}
+<h1>Nova članarina</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="ClanId" class="form-label">Član</label>
+        <select asp-for="ClanId" asp-items="clanovi" class="form-select">
+            <option value="">--Izaberi člana--</option>
+        </select>
+        <span asp-validation-for="ClanId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="GrupaId" class="form-label">Grupa</label>
+        <select asp-for="GrupaId" asp-items="grupe" class="form-select">
+            <option value="">--Izaberi grupu</option>
+        </select>
+        <span asp-validation-for="GrupaId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DatumOd" class="form-label"></label>
+        <input asp-for="DatumOd" type="date" class="form-control" />
+        <span asp-validation-for="DatumOd" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="DatumDo" class="form-label"></label>
+        <input asp-for="DatumDo" type="date" class="form-control" />
+        <span asp-validation-for="DatumDo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Iznos" class="form-label"></label>
+        <input asp-for="Iznos" class="form-control" />
+        <span asp-validation-for="Iznos" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mb-3">
+        <input asp-for="Placeno" class="form-check-input" />
+        <label asp-for="Placeno" class="form-check-label"></label>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Sačuvaj</button>
+    <a asp-action="Index" class="btn btn-secondary">Nazad</a>
+
+</form>

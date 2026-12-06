@@ -1,0 +1,29 @@
+﻿@{
+    ViewData["Title"] = "Nova prijava na trening";
+    var clanovi = ViewBag.Clanovi as SelectList;
+    var treninzi = ViewBag.Treninzi as SelectList;
+}
+
+<h1>Nova prijava na trening</h1>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label for="clanId" class="form-label">Član</label>
+        <select id="clanId" name="clanId" asp-items="clanovi" class="form-select">
+            <option value="">--Izaberi člana</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="treningId" class="form-label">Trening</label>
+        <select id="treningId" name="treningId" asp-items="treninzi" class="form-select">
+            <option value="">--Izaberi trening</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Prijavi</button>
+    <a asp-action="Index" class="btn btn-secondary">Nazad</a>
+
+</form>

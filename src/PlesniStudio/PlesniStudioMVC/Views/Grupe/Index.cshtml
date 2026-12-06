@@ -1,0 +1,37 @@
+@model IEnumerable<PlesniStudioDAL.Entities.Grupa>
+
+@{
+    ViewData["Title"] = "Grupe";
+}
+
+<h1>Grupe</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nova grupa</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Naziv</th>
+            <th>Plesni stil</th>
+            <th>Trener</th>
+            <th>Max kapacitet</th>
+            <th>Mesečna cena</th>
+            <th>Aktivna</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var grupa in Model)
+        {
+            <tr>
+                <td>@grupa.Naziv</td>
+                <td>@grupa.PlesniStil?.Naziv</td>
+                <td>@(grupa.Trener is not null ? $"{grupa.Trener.Ime} {grupa.Trener.Prezime}".Trim() : "")</td>
+                <td>@grupa.MaxKapacitet</td>
+                <td>@grupa.MesecnaCena</td>
+                <td>@(grupa.Aktivna? "Da": "Ne")</td>
+            </tr>
+        }
+    </tbody>
+</table>

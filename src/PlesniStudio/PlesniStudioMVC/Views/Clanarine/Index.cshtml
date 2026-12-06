@@ -1,0 +1,44 @@
+@model IEnumerable<PlesniStudioDAL.Entities.Clanarina>
+
+@{
+    ViewData["Title"] = "Članarine";
+}
+<h1>Članarine</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-primary">Nova članarina</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Član</th>
+            <th>Grupa</th>
+            <th>Iznos</th>
+            <th>Status</th>
+            <th>Datum uplate</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@(c.Clan is not null ? $"{c.Clan.Ime} {c.Clan.Prezime}".Trim() : c.ClanId)</td>
+                <td>@c.Grupa?.Naziv</td>
+                <td>@c.DatumOd.ToString("dd.MM.yyyy") - @c.DatumDo.ToString("dd.MM.yyyy")</td>
+                <td>@c.Iznos</td>
+                <td>@(c.Placeno ? "Plaćeno" : "Neplaćeno")</td>
+                <td>@(c.DatumUplate.HasValue ? c.DatumUplate.Value.ToLocalTime().ToString("dd.MM.yyyy") : "-")</td>
+                <td>
+                    @if (!c.Placeno)
+                    {
+                        <form asp-action="OznaciPlaceno" asp-route-id="@c.Id" method="post" class="d-inline">
+                            <button type="submit" class="btn btn-sm btn-success">Označi plaćeno</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
