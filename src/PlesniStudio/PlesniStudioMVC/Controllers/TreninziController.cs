@@ -54,6 +54,53 @@ public class TreninziController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [HttpGet]
+    public async Task <IActionResult> Edit(int id)
+    {
+        var trening = await _treningService.GetByIdAsync(id);
+        if (trening is null)
+            return NotFound();
+
+        await PopuniGrupeAsync(trening.GrupaId);
+        return View(trening);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(Trening trening)
+    {
+        if (!ModelState.IsValid)
+        {
+            await PopuniGrupeAsync(trening.GrupaId);
+            return View(trening);
+        }
+
+        var (ok, error) = await _treningService.UpdateAsync(trening);
+        if (!ok)
+        {
+            ModelState.AddModelError(string.Empty, error ?? "Greška pri izmeni treninga.");
+            await PopuniGrupeAsync(trening.GrupaId);
+            return View(trening);
+        }
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Delete (int id)
+    {
+        var (ok, error) = await _treningService.DeleteAsync(id);
+        if (!ok)
+            TempData["Error"] = error;
+
+        return RedirectToAction(nameof(Index));
+
+    }
+
+
+
+
+
     private async Task PopuniGrupeAsync(int? izabranaGrupaId = null)
     {
         var grupe = await _grupaService.GetAllAsync();

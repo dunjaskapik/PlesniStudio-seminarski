@@ -3,6 +3,10 @@
 @{
     ViewData["Title"] = "Grupe";
 }
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
 
 <h1>Grupe</h1>
 
@@ -19,6 +23,7 @@
             <th>Max kapacitet</th>
             <th>Mesečna cena</th>
             <th>Aktivna</th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -31,6 +36,13 @@
                 <td>@grupa.MaxKapacitet</td>
                 <td>@grupa.MesecnaCena</td>
                 <td>@(grupa.Aktivna? "Da": "Ne")</td>
+                <td class=" text-end">
+                    <a asp-action="Edit" asp-route-id="@grupa.Id" class="btn btn-sm btn-warning">Izmeni</a>
+                    <form asp-action="Delete" asp-route-id="@grupa.Id" method="post" class="d-inline" onsubmit="return confirm('Da li sigurno želite da obrišete ovu grupu?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Obriši</button>
+                    </form>
+
+                </td>
             </tr>
         }
     </tbody>

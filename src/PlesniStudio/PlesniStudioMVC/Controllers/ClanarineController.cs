@@ -64,6 +64,18 @@ public class ClanarineController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    public async Task <IActionResult> Delete(int id)
+    {
+        var (ok, error) = await _clanarinaService.DeleteAsync(id);
+        if(ok)
+            TempData["Error"] = error;
+
+        return RedirectToAction(nameof(Index));
+    }
+
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> OznaciPlaceno(int id)
     {
         await _clanarinaService.OznaciKaoPlacenoAsync(id);

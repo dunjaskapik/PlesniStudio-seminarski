@@ -53,6 +53,27 @@ public class PrijaveController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> PromeniStatus (int id, string status)
+    {
+        var (ok, error) = await _prijavaService.UpdateStatusAsync(id, status);
+        if(!ok)
+            TempData["Error"] = error;
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult>Delete(int id)
+    {
+        var (ok, error) = await _prijavaService.DeleteAsync(id);
+        if(!ok)
+            TempData["Error"] = error;
+
+        return RedirectToAction(nameof(Index));
+    }
+
     private async Task PopuniListeAsync(string?izabraniClanId=null, int? izabraniTreningId=null)
     {
         var clanoviRaw = await _context.Users

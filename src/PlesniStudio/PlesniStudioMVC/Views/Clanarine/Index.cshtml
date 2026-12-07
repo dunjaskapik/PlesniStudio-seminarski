@@ -5,6 +5,11 @@
 }
 <h1>Članarine</h1>
 
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+
 <p>
     <a asp-action="Create" class="btn btn-primary">Nova članarina</a>
 </p>
@@ -30,13 +35,16 @@
                 <td>@c.Iznos</td>
                 <td>@(c.Placeno ? "Plaćeno" : "Neplaćeno")</td>
                 <td>@(c.DatumUplate.HasValue ? c.DatumUplate.Value.ToLocalTime().ToString("dd.MM.yyyy") : "-")</td>
-                <td>
+                <td class="text-end">
                     @if (!c.Placeno)
                     {
                         <form asp-action="OznaciPlaceno" asp-route-id="@c.Id" method="post" class="d-inline">
                             <button type="submit" class="btn btn-sm btn-success">Označi plaćeno</button>
                         </form>
                     }
+                    <form asp-action="Delete" asp-route-id="@c.Id" method="post" class="d-inline" onsubmit="return confirm('Da li sigurno želite da obrišete ovu članarinu?');">
+                        <button type="submit" class=" btn btn-sm btn-danger">Obriši</button>
+                    </form>
                 </td>
             </tr>
         }

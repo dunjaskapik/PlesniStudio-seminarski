@@ -42,4 +42,41 @@ public class PlesniStiloviController: Controller
 
         return RedirectToAction(nameof(Index));
     }
+
+    [HttpGet]
+    public async Task <IActionResult> Edit (int id)
+    {
+        var stil = await _stilService.GetByIdAsync(id);
+        if (stil is null)
+            return NotFound();
+
+        return View(stil);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(PlesniStil stil)
+    {
+        if (!ModelState.IsValid)
+            return View(stil);
+
+        var (ok, error) = await _stilService.UpdateAsync(stil);
+        if(!ok)
+        {
+            ModelState.AddModelError(string.Empty, error ?? "Greška pri izmeni plesnog stila.");
+            return View(stil);
+        }
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+public async Task<IActionResult>Delete(int id) 
+    {
+        var (ok,error)=await _stilService.DeleteAsync(id);
+        if(!ok)
+            TempData["Error"] = error;
+
+        return RedirectToAction(nameof(Index));
+    }
 }

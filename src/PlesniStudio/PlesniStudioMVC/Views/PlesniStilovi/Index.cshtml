@@ -6,12 +6,18 @@
 
 <h1>Plesni stilovi</h1>
 
+@if (TempData["Error"] is string error)
+{
+    <div class="alert alert-danger">@error</div>
+}
+
 <table class="table table-striped">
     <thead>
         <tr>
             <th>Naziv</th>
             <th>Opis</th>
             <th>Aktivan</th>
+            <th></th>
         </tr>
     </thead>
     <tbody>
@@ -21,6 +27,12 @@
                 <td>@stil.Naziv</td>
                 <td>@stil.Opis</td>
                 <td>@(stil.Aktivan ? "Da" : "Ne")</td>
+                <td class="text-end">
+                    <a asp-action="Edit" asp-route-id="@stil.Id" class="btn btn-sm btn-warning">Izmeni</a>
+                    <form asp-action="Delete" asp-route-id="@stil.Id" method="post" class="d-inline" onsubmit="return confirm('Da li sigurno želite da obrišete ovaj stil?');">
+                        <button type="submit" class=" btn btn-danger">Obriši</button>
+                    </form>
+                </td>
             </tr>
         }
     </tbody>

@@ -55,8 +55,50 @@ public class GrupeController : Controller
         return RedirectToAction(nameof(Index));
     }
 
+    [HttpGet]
+    public async Task<IActionResult> Edit (int id)
+    { 
+     var grupa = await _grupaService.GetByIdAsync(id);
+        if (grupa is null)
+            return NotFound();
+
+        await PopuniPadajuceListeAsync(grupa.PlesniStilId, grupa.TrenerId);
+        return View(grupa);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit(Grupa grupa)
+    { 
+        if (!ModelState.IsValid)
+        {
+            await PopuniPadajuceListeAsync(grupa.PlesniStilId, grupa.TrenerId);
+            return View(grupa);
+        }
+
+        var (ok, error) = await _grupaService.UpdateAsync(grupa);
+        if(!ok)
+        {
+            ModelState.AddModelError(string.Empty, error ?? "Greška pri izmeni grupe.");
+            await PopuniPadajuceListeAsync(grupa.PlesniStilId, grupa.TrenerId);
+            return View(grupa);
+        }
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult>Delete (int id)
+    {
+        var (ok, error) = await _grupaService.DeleteAsync(id);
+            if (!ok)
+            TempData["Error"] = error;
+
+        return RedirectToAction(nameof(Index));
+    }
+
     private async Task PopuniPadajuceListeAsync(int? izabraniStilId = null, string? izabraniTrenerId = null)
-{
+    {
     var stilovi = await _stilService.GetAllAsync();
     ViewBag.PlesniStilovi = new SelectList(stilovi, "Id", "Naziv", izabraniStilId);
 
