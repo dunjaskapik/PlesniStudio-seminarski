@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Članarine";
+    string? izabraniStatus = ViewBag.IzabraniStatus as string;
 }
 <h1>Članarine</h1>
 
@@ -13,6 +14,25 @@
 <p>
     <a asp-action="Create" class="btn btn-primary">Nova članarina</a>
 </p>
+
+<form asp-action="Index" method="get" class="row g-2 mb-3">
+    <div class="col-md-5">
+        <select name="grupaId" asp-items="ViewBag.FilterGrupe" class="form-select">
+            <option value="">--Sve grupe--</option>
+        </select>
+    </div>
+    <div class="col-md-3">
+        <select name="status" class="form-select">
+            <option value="">--Svi statusi--</option>
+            <option value="placeno" selected="@(izabraniStatus == "placeno")">Plaćeno</option>
+            <option value="neplaceno" selected="@(izabraniStatus == "neplaceno")">Neplaćeno</option>
+        </select> 
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-outline-primary">Filtriraj</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Resetuj</a>
+    </div>
+</form>
 
 <table class="table table-striped">
     <thead>

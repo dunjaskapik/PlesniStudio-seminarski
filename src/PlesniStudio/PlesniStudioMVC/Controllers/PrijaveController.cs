@@ -19,9 +19,28 @@ public class PrijaveController : Controller
         _context = context;
     }
 
-    public async Task<IActionResult>Index()
+    public async Task<IActionResult>Index(int? treningId, string? status)
     {
         var prijave = await _prijavaService.GetAllAsync();
+
+        if(treningId.HasValue && treningId.Value>0)
+        {
+            prijave = prijave.Where(p => p.TreningId == treningId.Value).ToList();
+        }
+
+        if(!string.IsNullOrWhiteSpace(status))
+        {
+            prijave = prijave.Where(p => p.Status == status).ToList();
+        }
+        var treninzi = await _treningService.GetAllAsync();
+        var stavkeTreninga = treninzi.Select ( t=> new
+        { t.Id,
+        Prikaz = $"{t.DatumVremePocetka:dd.MM.yyyy HH:mm} - {(t.Grupa?.Naziv ?? "Grupa")} ({t.Sala})"
+        });
+
+        ViewBag.FilterTreninzi = new SelectList(stavkeTreninga, "Id", "Prikaz", treningId);
+        ViewBag.IzabraniStatus = status;
+
         return View(prijave);
     }
 

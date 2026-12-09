@@ -16,9 +16,18 @@ public class TreninziController : Controller
         _grupaService = grupaService;
     }
 
-    public async Task<IActionResult> Index()
+    public async Task<IActionResult> Index(int? grupaId)
     {
         var treninzi = await _treningService.GetAllAsync();
+
+        if (grupaId.HasValue && grupaId.Value > 0)
+        {
+            treninzi = treninzi.Where(t => t.GrupaId == grupaId.Value).ToList();
+        }
+
+        await PopuniGrupeAsync(grupaId);
+        ViewBag.IzabranaGrupaId = grupaId;
+
         return View(treninzi);
     }
 

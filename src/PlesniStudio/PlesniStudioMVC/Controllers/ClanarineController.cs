@@ -22,9 +22,36 @@ public class ClanarineController : Controller
         _context = context;
     }
 
-    public async Task<IActionResult>Index()
+    public async Task<IActionResult>Index(int? grupaId, string? status)
     {
         var clanarine = await _clanarinaService.GetAllAsync();
+
+        if (grupaId.HasValue && grupaId.Value > 0)
+        {
+            clanarine = clanarine.Where(c => c.GrupaId == grupaId.Value).ToList();
+        }
+
+        if (status =="placeno")
+        {
+            clanarine = clanarine.Where(c => c.Placeno).ToList();
+        }
+        else if (status =="neplaceno")
+        {
+            clanarine = clanarine.Where(c => !c.Placeno).ToList();
+        }
+
+        var grupe = await _grupaService.GetAllAsync();
+        var stavkeGrupa = grupe.Select(g=>new
+        {
+            g.Id,
+            Prikaz = g.PlesniStil is not null
+            ? $"{g.Naziv} ({g.PlesniStil.Naziv})"
+                : g.Naziv
+        });
+
+        ViewBag.FilterGrupe = new SelectList(stavkeGrupa, "Id", "Prikaz", grupaId);
+        ViewBag.IzabraniStatus = status;
+
         return View(clanarine);
     }
 
@@ -67,7 +94,7 @@ public class ClanarineController : Controller
     public async Task <IActionResult> Delete(int id)
     {
         var (ok, error) = await _clanarinaService.DeleteAsync(id);
-        if(ok)
+        if(!ok)
             TempData["Error"] = error;
 
         return RedirectToAction(nameof(Index));
