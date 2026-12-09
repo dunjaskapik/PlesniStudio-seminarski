@@ -14,10 +14,16 @@ builder.Services.AddDbContext<PlesniStudioDbContext>(options => options.UseSqlSe
 builder.Services.AddIdentity<User, IdentityRole>(options =>
 {
     options.SignIn.RequireConfirmedAccount = false;
+    options.Password.RequireNonAlphanumeric = false;
 })
     .AddEntityFrameworkStores<PlesniStudioDbContext>()
     .AddDefaultTokenProviders();
 
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.LoginPath = "/Nalog/Dobrodosli";
+    options.AccessDeniedPath = "/Nalog/Dobrodosli";
+});
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -51,5 +57,5 @@ app.MapControllerRoute(
     pattern: "{controller=Home}/{action=Index}/{id?}")
     .WithStaticAssets();
 
-
+await DbSeeder.SeedAsync(app.Services);
 app.Run();

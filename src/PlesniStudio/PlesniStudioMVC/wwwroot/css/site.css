@@ -1,31 +1,121 @@
+:root {
+    --baby-pink: #ffe4ef;
+    --soft-pink: #ffd1e3;
+    --rose-pink: #e75480;
+    --dark-rose: #c23b68;
+    --text-dark: #3b1d2a;
+}
+
 html {
-  font-size: 14px;
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
 }
 
 @media (min-width: 768px) {
-  html {
-    font-size: 16px;
-  }
-}
-
-.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
-  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
-}
-
-html {
-  position: relative;
-  min-height: 100%;
+    html {
+        font-size: 16px;
+    }
 }
 
 body {
-  margin-bottom: 60px;
+    margin-bottom: 60px;
+    background: linear-gradient(180deg, #fff5f9 0%, var(--baby-pink) 100%);
+    color: var(--text-dark);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
-  color: var(--bs-secondary-color);
-  text-align: end;
+.navbar-pulse {
+    background-color: #ffffff !important;
+    border-bottom: 2px solid var(--soft-pink) !important;
 }
 
-.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    .navbar-pulse .navbar-brand {
+        color: var(--dark-rose) !important;
+        font-weight: 700;
+        letter-spacing: 0.4px;
+    }
+
+    .navbar-pulse .nav-link {
+        color: var(--text-dark) !important;
+        font-weight: 500;
+    }
+
+        .navbar-pulse .nav-link:hover {
+            color: var(--rose-pink) !important;
+        }
+
+.btn-primary {
+    background-color: var(--rose-pink) !important;
+    border-color: var(--rose-pink) !important;
+    color: #ffffff !important;
+    font-weight: 600;
+}
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+        background-color: var(--dark-rose) !important;
+        border-color: var(--dark-rose) !important;
+    }
+
+.btn-outline-primary {
+    color: var(--dark-rose) !important;
+    border-color: var(--rose-pink) !important;
+    background-color: #ffffff !important;
+    font-weight: 600;
+}
+
+    .btn-outline-primary:hover {
+        background-color: var(--rose-pink) !important;
+        color: #ffffff !important;
+    }
+
+.card,
+.pulse-card {
+    background-color: #ffffff;
+    border: 1px solid var(--soft-pink);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(231, 84, 128, 0.12);
+}
+
+.pulse-hero {
+    background: linear-gradient(135deg, #ffffff 0%, var(--baby-pink) 100%);
+    border: 1px solid var(--soft-pink);
+    border-radius: 18px;
+}
+
+.pulse-title {
+    color: var(--dark-rose);
+    font-weight: 700;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--rose-pink);
+    box-shadow: 0 0 0 0.2rem rgba(231, 84, 128, 0.2);
+}
+
+.table {
+    background-color: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+    .table thead th {
+        background-color: var(--soft-pink);
+        color: var(--text-dark);
+        border-bottom: none;
+    }
+
+a {
+    color: var(--dark-rose);
+}
+
+    a:hover {
+        color: var(--rose-pink);
+    }
+
+.footer {
+    background-color: #ffffff;
+    border-top: 1px solid var(--soft-pink) !important;
 }

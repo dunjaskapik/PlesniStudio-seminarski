@@ -23,6 +23,11 @@ namespace PlesniStudioMVC.Controllers
         }
         public async Task<IActionResult> Index()
         {
+            if (User.Identity?.IsAuthenticated != true)
+            {
+                return RedirectToAction("Dobrodosli", "Nalog");
+            }
+
             var stilovi = await _stilService.GetAllAsync();
             var grupe = await _grupaService.GetAllAsync();
             var treninzi = await _treningService.GetAllAsync();

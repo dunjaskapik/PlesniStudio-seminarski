@@ -1,0 +1,46 @@
+﻿@{
+    ViewData["Title"] = "Registracija";
+}
+
+<div class="row justify-content-center align-items-center" style="min-height: 75vh;">
+    <div class="col-md-6 col-lg-5">
+        <div class="pulse-card p-4 p-md-5">
+            <div class="text-center mb-4">
+                <h2 class="pulse-title mb-1">Pulse Dance Studio</h2>
+                <p class="text-muted mb-0">Registracija novog člana</p>
+            </div>
+
+            <form asp-action="Registracija" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class=" mb-3">
+                    <label class="form-label fw-semibold">Ime</label>
+                    <input type="text" name="ime" class="form-control" placeholder="Unesite ime" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Prezime</label>
+                    <input type="text" name="prezime" class="form-control" placeholder="Unesite prezime" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Email</label>
+                    <input type="email" name="email" class="form-control" placeholder="unesite@email.com" required />
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Lozinka</label>
+                    <input type="password" name="lozinka" class="form-control" placeholder="Minimum 6 karaktera" required />
+                </div>
+
+                <div class="d-grid gap-2">
+                    <button type="submit" class="btn btn-primary btn-lg">Registruj se</button>
+                    <a asp-action="Prijava" class="btn btn-outline-primary">Već imaš nalog? Prijavi se.</a>
+                    <a asp-action="Dobrodosli" class="btn btn-link btn-sm text-decoration-none mt-1">← Nazad na izbor</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+   
