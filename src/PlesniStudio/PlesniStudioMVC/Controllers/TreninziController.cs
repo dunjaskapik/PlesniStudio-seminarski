@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using PlesniStudioBLL.Services;
 using PlesniStudioDAL.Entities;
@@ -32,6 +33,7 @@ public class TreninziController : Controller
     }
 
     [HttpGet]
+    [Authorize(Roles = "Admin,Trener")]
     public async Task<IActionResult>Create()
     {
         await PopuniGrupeAsync();
@@ -45,6 +47,7 @@ public class TreninziController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Trener")]
     public async Task<IActionResult> Create (Trening trening)
     {
         if (!ModelState.IsValid)
@@ -64,6 +67,7 @@ public class TreninziController : Controller
     }
 
     [HttpGet]
+    [Authorize(Roles = "Admin,Trener")]
     public async Task <IActionResult> Edit(int id)
     {
         var trening = await _treningService.GetByIdAsync(id);
@@ -76,6 +80,7 @@ public class TreninziController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Trener")]
     public async Task<IActionResult> Edit(Trening trening)
     {
         if (!ModelState.IsValid)
@@ -96,6 +101,7 @@ public class TreninziController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Trener")]
     public async Task<IActionResult> Delete (int id)
     {
         var (ok, error) = await _treningService.DeleteAsync(id);
@@ -105,10 +111,6 @@ public class TreninziController : Controller
         return RedirectToAction(nameof(Index));
 
     }
-
-
-
-
 
     private async Task PopuniGrupeAsync(int? izabranaGrupaId = null)
     {

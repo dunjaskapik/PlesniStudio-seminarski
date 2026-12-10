@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using PlesniStudioBLL.Services;
 using PlesniStudioDAL.Data;
 using PlesniStudioDAL.Entities;
+using PlesniStudioMVC.Controllers;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +18,7 @@ builder.Services.AddIdentity<User, IdentityRole>(options =>
     options.Password.RequireNonAlphanumeric = false;
 })
     .AddEntityFrameworkStores<PlesniStudioDbContext>()
+    .AddErrorDescriber<SrpskiIdentityErrorDescriber>()
     .AddDefaultTokenProviders();
 
 builder.Services.ConfigureApplicationCookie(options =>

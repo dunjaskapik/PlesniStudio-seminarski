@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Članarine";
     string? izabraniStatus = ViewBag.IzabraniStatus as string;
+    bool mozeUredjivati = User.IsInRole("Admin") || User.IsInRole("Trener");
 }
 <h1>Članarine</h1>
 
@@ -11,22 +12,25 @@
     <div class="alert alert-danger">@error</div>
 }
 
-<p>
-    <a asp-action="Create" class="btn btn-primary">Nova članarina</a>
-</p>
+@if (mozeUredjivati)
+{
+    <p>
+        <a asp-action="Create" class="btn btn-primary">Nova članarina</a>
+    </p>
+}
 
 <form asp-action="Index" method="get" class="row g-2 mb-3">
     <div class="col-md-5">
         <select name="grupaId" asp-items="ViewBag.FilterGrupe" class="form-select">
-            <option value="">--Sve grupe--</option>
+            <option value="">-- Sve grupe --</option>
         </select>
     </div>
     <div class="col-md-3">
         <select name="status" class="form-select">
-            <option value="">--Svi statusi--</option>
+            <option value="">-- Svi statusi --</option>
             <option value="placeno" selected="@(izabraniStatus == "placeno")">Plaćeno</option>
             <option value="neplaceno" selected="@(izabraniStatus == "neplaceno")">Neplaćeno</option>
-        </select> 
+        </select>
     </div>
     <div class="col-auto">
         <button type="submit" class="btn btn-outline-primary">Filtriraj</button>
@@ -39,10 +43,14 @@
         <tr>
             <th>Član</th>
             <th>Grupa</th>
+            <th>Period</th>
             <th>Iznos</th>
             <th>Status</th>
             <th>Datum uplate</th>
-            <th></th>
+            @if (mozeUredjivati)
+            {
+                <th></th>
+            }
         </tr>
     </thead>
     <tbody>
@@ -55,17 +63,20 @@
                 <td>@c.Iznos</td>
                 <td>@(c.Placeno ? "Plaćeno" : "Neplaćeno")</td>
                 <td>@(c.DatumUplate.HasValue ? c.DatumUplate.Value.ToLocalTime().ToString("dd.MM.yyyy") : "-")</td>
-                <td class="text-end">
-                    @if (!c.Placeno)
-                    {
-                        <form asp-action="OznaciPlaceno" asp-route-id="@c.Id" method="post" class="d-inline">
-                            <button type="submit" class="btn btn-sm btn-success">Označi plaćeno</button>
+                @if (mozeUredjivati)
+                {
+                    <td class="text-end">
+                        @if (!c.Placeno)
+                        {
+                            <form asp-action="OznaciPlaceno" asp-route-id="@c.Id" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-success">Označi plaćeno</button>
+                            </form>
+                        }
+                        <form asp-action="Delete" asp-route-id="@c.Id" method="post" class="d-inline" onsubmit="return confirm('Da li sigurno želite da obrišete ovu članarinu?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Obriši</button>
                         </form>
-                    }
-                    <form asp-action="Delete" asp-route-id="@c.Id" method="post" class="d-inline" onsubmit="return confirm('Da li sigurno želite da obrišete ovu članarinu?');">
-                        <button type="submit" class=" btn btn-sm btn-danger">Obriši</button>
-                    </form>
-                </td>
+                    </td>
+                }
             </tr>
         }
     </tbody>

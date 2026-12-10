@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using PlesniStudioBLL.Services;
 using PlesniStudioDAL.Entities;
 
@@ -20,6 +21,7 @@ public class PlesniStiloviController: Controller
     }
 
     [HttpGet]
+    [Authorize(Roles = "Admin,Trener")]
     public IActionResult Create()
     {
         return View(new PlesniStil { Aktivan = true });
@@ -27,6 +29,7 @@ public class PlesniStiloviController: Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Trener")]
     public async Task<IActionResult>Create (PlesniStil stil)
     { 
         if (!ModelState.IsValid)
@@ -44,6 +47,7 @@ public class PlesniStiloviController: Controller
     }
 
     [HttpGet]
+    [Authorize(Roles = "Admin,Trener")]
     public async Task <IActionResult> Edit (int id)
     {
         var stil = await _stilService.GetByIdAsync(id);
@@ -55,6 +59,7 @@ public class PlesniStiloviController: Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Trener")]
     public async Task<IActionResult> Edit(PlesniStil stil)
     {
         if (!ModelState.IsValid)
@@ -71,7 +76,8 @@ public class PlesniStiloviController: Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-public async Task<IActionResult>Delete(int id) 
+    [Authorize(Roles = "Admin,Trener")]
+    public async Task<IActionResult>Delete(int id) 
     {
         var (ok,error)=await _stilService.DeleteAsync(id);
         if(!ok)

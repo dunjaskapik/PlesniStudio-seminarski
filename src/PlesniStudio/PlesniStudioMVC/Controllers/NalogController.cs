@@ -5,6 +5,30 @@ using PlesniStudioDAL.Entities;
 
 namespace PlesniStudioMVC.Controllers;
 
+public class SrpskiIdentityErrorDescriber : IdentityErrorDescriber
+{
+    public override IdentityError PasswordRequiresUpper() =>
+        new() { Code = nameof(PasswordRequiresUpper), Description = "Lozinka mora da sadrži bar jedno veliko slovo (A–Z)." };
+
+    public override IdentityError PasswordRequiresLower() =>
+        new() { Code = nameof(PasswordRequiresLower), Description = "Lozinka mora da sadrži bar jedno malo slovo (a–z)." };
+
+    public override IdentityError PasswordRequiresDigit() =>
+        new() { Code = nameof(PasswordRequiresDigit), Description = "Lozinka mora da sadrži bar jednu cifru (0–9)." };
+
+    public override IdentityError PasswordRequiresNonAlphanumeric() =>
+        new() { Code = nameof(PasswordRequiresNonAlphanumeric), Description = "Lozinka mora da sadrži bar jedan poseban znak." };
+
+    public override IdentityError PasswordTooShort(int length) =>
+        new() { Code = nameof(PasswordTooShort), Description = $"Lozinka mora imati najmanje {length} karaktera." };
+
+    public override IdentityError DuplicateEmail(string email) =>
+        new() { Code = nameof(DuplicateEmail), Description = $"Email '{email}' je već registrovan." };
+
+    public override IdentityError DuplicateUserName(string userName) =>
+        new() { Code = nameof(DuplicateUserName), Description = $"Korisničko ime '{userName}' je već zauzeto." };
+}
+
 public class NalogController : Controller
 {
     private readonly UserManager<User> _userManager;
@@ -86,6 +110,7 @@ public class NalogController : Controller
         {
             foreach (var greska in rezultat.Errors) 
             {
+              
                 ModelState.AddModelError(string.Empty, greska.Description);
             }
             return View();

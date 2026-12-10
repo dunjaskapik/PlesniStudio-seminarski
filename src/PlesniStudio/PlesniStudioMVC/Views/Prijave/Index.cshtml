@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Prijave na trening";
     string? izabraniStatus = ViewBag.IzabraniStatus as string;
+    bool mozeUredjivati = User.IsInRole("Admin") || User.IsInRole("Trener");
 }
 
 <h1>Prijave na trening</h1>
@@ -55,6 +56,8 @@
                 <td>@(prijava.Trening is not null ? $"{prijava.Trening.DatumVremePocetka:dd.MM.yyyy HH:mm} ({prijava.Trening.Sala})" : "")</td>
                 <td>@prijava.VremePrijave.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
                 <td>@prijava.Status</td>
+                @if (mozeUredjivati)
+                {
                 <td class="text-end">
                     <form asp-action="PromeniStatus"asp-route-id="@prijava.Id" method="post" class="d-inline">
                         <select name="status" class="form-select form-select-sm d-inline w-auto">
@@ -68,6 +71,7 @@
                         <button type="submit" class="btn btn-sm btn-danger">Obriši</button>
                     </form>
                 </td>
+                }
             </tr>
         }
     </tbody>

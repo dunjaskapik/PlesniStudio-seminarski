@@ -2,20 +2,27 @@
 
 @{
     ViewData["Title"] = "Treninzi";
+    bool mozeUredjivati = User.IsInRole("Admin") || User.IsInRole("Trener");
 }
 
 <h1>Treninzi</h1>
+
 @if (TempData["Error"] is string error)
 {
     <div class="alert alert-danger">@error</div>
 }
-<p>
-    <a asp-action="Create" class="btn btn-primary">Novi Trening</a>
-</p>
+
+@if (mozeUredjivati)
+{
+    <p>
+        <a asp-action="Create" class="btn btn-primary">Novi trening</a>
+    </p>
+}
+
 <form asp-action="Index" method="get" class="row g-2 mb-3">
     <div class="col-md-5">
         <select name="grupaId" asp-items="ViewBag.Grupe" class="form-select">
-            <option value="">--Sve grupe--</option>
+            <option value="">-- Sve grupe --</option>
         </select>
     </div>
     <div class="col-auto">
@@ -23,8 +30,6 @@
         <a asp-action="Index" class="btn btn-outline-secondary">Resetuj</a>
     </div>
 </form>
-
-
 
 <table class="table table-striped">
     <thead>
@@ -34,7 +39,10 @@
             <th>Plesni stil</th>
             <th>Sala</th>
             <th>Maksimalan broj članova</th>
-            <th></th>
+            @if (mozeUredjivati)
+            {
+                <th></th>
+            }
         </tr>
     </thead>
     <tbody>
@@ -46,13 +54,15 @@
                 <td>@trening.Grupa?.PlesniStil?.Naziv</td>
                 <td>@trening.Sala</td>
                 <td>@trening.MaxBrojClanova</td>
-                <td class="text-end">
-                    <a asp-action="Edit" asp-route-id="@trening.Id" class=" btn btn-warning">Izmeni</a>
-                    <form asp-action="Delete" asp-route-id="@trening.Id" method="post" class="d-inline" onsubmit="return confirm('Da li sigurno želite da obrišete ovaj trening?');">
-                        <button type="submit" class="btn btn-sm btn-danger">Obriši</button>
-                    </form>
-
-                </td>
+                @if (mozeUredjivati)
+                {
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@trening.Id" class="btn btn-sm btn-warning">Izmeni</a>
+                        <form asp-action="Delete" asp-route-id="@trening.Id" method="post" class="d-inline" onsubmit="return confirm('Da li sigurno želite da obrišete ovaj trening?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Obriši</button>
+                        </form>
+                    </td>
+                }
             </tr>
         }
     </tbody>

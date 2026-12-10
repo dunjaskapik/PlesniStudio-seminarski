@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
 using PlesniStudioBLL.Services;
@@ -29,6 +30,7 @@ public class GrupeController : Controller
     }
 
     [HttpGet]
+    [Authorize(Roles = "Admin,Trener")]
     public async Task<IActionResult> Create()
     {
      await PopuniPadajuceListeAsync();
@@ -37,15 +39,16 @@ public class GrupeController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Trener")]
     public async Task<IActionResult>Create(Grupa grupa)
     { 
         if (!ModelState.IsValid)
         {
             await PopuniPadajuceListeAsync(grupa.PlesniStilId, grupa.TrenerId);
-
+            return View(grupa);
         }
 
-        var (ok, error) = await _grupaService.CreateAsync(grupa);
+        var (ok, error) = await _grupaService.CreateAsync( grupa);
         if(!ok)
         {
             ModelState.AddModelError(string.Empty, error ?? "Greška pri čuvanju grupe.");
@@ -56,6 +59,7 @@ public class GrupeController : Controller
     }
 
     [HttpGet]
+    [Authorize(Roles = "Admin,Trener")]
     public async Task<IActionResult> Edit (int id)
     { 
      var grupa = await _grupaService.GetByIdAsync(id);
@@ -68,6 +72,7 @@ public class GrupeController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Trener")]
     public async Task<IActionResult> Edit(Grupa grupa)
     { 
         if (!ModelState.IsValid)
@@ -88,6 +93,7 @@ public class GrupeController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "Admin,Trener")]
     public async Task<IActionResult>Delete (int id)
     {
         var (ok, error) = await _grupaService.DeleteAsync(id);
