@@ -1,12 +1,9 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
+using PlesniStudioBLL.DTOs;
 using PlesniStudioBLL.Services;
-using PlesniStudioDAL.Data;
-using PlesniStudioDAL.Entities;
-using System.ComponentModel;
-using System.Data;
+using PlesniStudioMVC.Models;
 
 namespace PlesniStudioMVC.Controllers;
 
@@ -14,16 +11,16 @@ public class ClanarineController : Controller
 {
     private readonly ClanarinaService _clanarinaService;
     private readonly GrupaService _grupaService;
-    private readonly PlesniStudioDbContext _context;
+    private readonly KorisnikService _korisnikService;
 
-    public ClanarineController( ClanarinaService clanarinaService, GrupaService grupaService, PlesniStudioDbContext context)
+    public ClanarineController(
     {
         _clanarinaService = clanarinaService;
         _grupaService = grupaService;
-        _context = context;
+        _korisnikService = korisnikService;
     }
 
-    public async Task<IActionResult>Index(int? grupaId, string? status)
+    public async Task<IActionResult> Index(int? grupaId, string? status)
     {
         var clanarine = await _clanarinaService.GetAllAsync();
 
@@ -32,28 +29,28 @@ public class ClanarineController : Controller
             clanarine = clanarine.Where(c => c.GrupaId == grupaId.Value).ToList();
         }
 
-        if (status =="placeno")
+        if (status == "placeno")
         {
             clanarine = clanarine.Where(c => c.Placeno).ToList();
         }
-        else if (status =="neplaceno")
+        else if (status == "neplaceno")
         {
             clanarine = clanarine.Where(c => !c.Placeno).ToList();
         }
 
         var grupe = await _grupaService.GetAllAsync();
-        var stavkeGrupa = grupe.Select(g=>new
+        var stavkeGrupa = grupe.Select(g => new
         {
             g.Id,
-            Prikaz = g.PlesniStil is not null
-            ? $"{g.Naziv} ({g.PlesniStil.Naziv})"
+            Prikaz = !string.IsNullOrWhiteSpace(g.PlesniStilNaziv)
+                ? $"{g.Naziv} ({g.PlesniStilNaziv})"
                 : g.Naziv
         });
 
         ViewBag.FilterGrupe = new SelectList(stavkeGrupa, "Id", "Prikaz", grupaId);
         ViewBag.IzabraniStatus = status;
 
-        return View(clanarine);
+        return View(clanarine.Select(MapToVm).ToList());
     }
 
     [HttpGet]
@@ -61,7 +58,7 @@ public class ClanarineController : Controller
     {
         await PopuniListeAsync();
         var danas = DateTime.Today;
-        return View(new Clanarina
+        return View(new ClanarinaViewModel
         {
             DatumOd = danas,
             DatumDo = danas.AddMonths(1),
@@ -71,20 +68,20 @@ public class ClanarineController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult>Create(Clanarina clanarina)
+    public async Task<IActionResult> Create(ClanarinaViewModel model)
     {
         if (!ModelState.IsValid)
         {
-            await PopuniListeAsync(clanarina.ClanId, clanarina.GrupaId);
-            return View(clanarina);
+            await PopuniListeAsync(model.ClanId, model.GrupaId);
+            return View(model);
         }
 
-        var (ok, error) = await _clanarinaService.CreateAsync(clanarina);
-        if(!ok)
+        var (ok, error) = await _clanarinaService.CreateAsync(MapToDto(model));
+        if (!ok)
         {
             ModelState.AddModelError(string.Empty, error ?? "Greška pri čuvanju članarine.");
-            await PopuniListeAsync(clanarina.ClanId, clanarina.GrupaId);
-            return View(clanarina);
+            await PopuniListeAsync(model.ClanId, model.GrupaId);
+            return View(model);
         }
 
         return RedirectToAction(nameof(Index));
@@ -92,15 +89,14 @@ public class ClanarineController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task <IActionResult> Delete(int id)
+    public async Task<IActionResult> Delete(int id)
     {
         var (ok, error) = await _clanarinaService.DeleteAsync(id);
-        if(!ok)
+        if (!ok)
             TempData["Error"] = error;
 
         return RedirectToAction(nameof(Index));
     }
-
 
     [HttpPost]
     [ValidateAntiForgeryToken]
@@ -110,35 +106,17 @@ public class ClanarineController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    private async Task PopuniListeAsync (string? izabraniClanId = null, int? izabranaGrupaId=null)
+    private async Task PopuniListeAsync(string? izabraniClanId = null, int? izabranaGrupaId = null)
     {
-        var clanoviRaw = await _context.Users
-            .OrderBy(u => u.Prezime)
-            .ThenBy(u => u.Ime)
-            .Select(u => new
-            {
-                u.Id,
-                Ime = u.Ime ?? "",
-                Prezime = u.Prezime ?? "",
-                UserName = u.UserName ?? ""
-            })
-            .ToListAsync();
-
-        var clanovi = clanoviRaw.Select(u=> new {
-            u.Id,
-            PunoIme = string.IsNullOrWhiteSpace($"{u.Ime} {u.Prezime}".Trim())
-                ? u.UserName
-                : $"{u.Ime} {u.Prezime}".Trim()
-        });
-
-        ViewBag.Clanovi = new SelectList(clanovi, "Id", "PunoIme", izabraniClanId);
+        var clanovi = await _korisnikService.GetClanoviAsync();
+        ViewBag.Clanovi = new SelectList(clanovi, "Id", "Prikaz", izabraniClanId);
 
         var grupe = await _grupaService.GetAllAsync();
-        var stavkeGrupa = grupe.Select(g=> new
+        var stavkeGrupa = grupe.Select(g => new
         {
             g.Id,
-            Prikaz = g.PlesniStil is not null
-                ? $"{g.Naziv} ({g.PlesniStil.Naziv}) - {g.MesecnaCena}"
+            Prikaz = !string.IsNullOrWhiteSpace(g.PlesniStilNaziv)
+                ? $"{g.Naziv} ({g.PlesniStilNaziv}) - {g.MesecnaCena}"
                 : $"{g.Naziv} - {g.MesecnaCena}"
         });
 

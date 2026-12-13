@@ -42,17 +42,6 @@ public class NalogController : Controller
 
     [HttpGet]
     [AllowAnonymous]
-    public IActionResult Dobrodosli()
-    {
-        if (User.Identity?.IsAuthenticated==true)
-            {
-            return RedirectToAction("Index", "Home");
-        }
-        return View();
-    }
-
-    [HttpGet]
-    [AllowAnonymous]
     public IActionResult Prijava()
     {
         return View();

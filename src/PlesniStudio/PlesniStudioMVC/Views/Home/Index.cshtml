@@ -1,102 +1,29 @@
 ﻿@{
-    ViewData["Title"] = "Početna";
+    ViewData["Title"] = "Početna stranica";
 }
 
-<div class="p-4 mb-4 bg-light rounded-3 border">
-    <h1 class="display-6 fw-bold">Pulse Dance Studio</h1>
-    <p class="lead text-muted mb-0">
-        Upravljanje plesnim stilovima, grupama, treninzima, prijavama članova i članarinama.
+<div class="d-flex justify-content-center align-items-center py-4">
+    <div class="card shadow-sm border-0 rounded-4 p-4 p-md-5" style="max-width: 560px; width: 100%;">
+        <div class="text-center mb-3">
+            <span class="badge rounded-pill px-3 py-2 mb-2" style="background-color: #fde8ef; color: #c2255c;">
     </p>
 </div>
 
-<div class="row g-3 mb-4 text-center">
-    <div class="col-md">
-        <div class="card h-100">
-            <div class="card-body">
-                <h6 class="text-muted">Plesni stilovi</h6>
-                <h3 class="mb-0">@ViewBag.BrojStilova</h3>
-            </div>
-        </div>
-    </div>
-    <div class="col-md">
-        <div class="card h-100">
-            <div class="card-body">
-                <h6 class="text-muted">Grupe</h6>
-                <h3 class="mb-0">@ViewBag.BrojGrupa</h3>
-            </div>
-        </div>
-    </div>
-    <div class="col-md">
-        <div class="card h-100">
-            <div class="card-body">
-                <h6 class="text-muted">Treninzi</h6>
-                <h3 class="mb-0">@ViewBag.BrojTreninga</h3>
-            </div>
-        </div>
-    </div>
-    <div class="col-md">
-        <div class="card h-100">
-            <div class="card-body">
-                <h6 class="text-muted">Prijave</h6>
-                <h3 class="mb-0">@ViewBag.BrojPrijava</h3>
-            </div>
-        </div>
-    </div>
-    <div class="col-md">
-        <div class="card h-100">
-            <div class="card-body">
-                <h6 class="text-muted">Članarine</h6>
-                <h3 class="mb-0">@ViewBag.BrojClanarina</h3>
-            </div>
-        </div>
-    </div>
-</div>
+        <hr class="my-3" />
 
-<div class="row g-3">
-    <div class="col-md-4">
-        <div class="card h-100">
-            <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Plesni stilovi</h5>
-                <p class="card-text text-muted">Pregled, dodavanje, izmena i brisanje plesnih stilova.</p>
-                <a asp-controller="PlesniStilovi" asp-action="Index" class="btn btn-primary mt-auto">Otvori stilove</a>
-            </div>
+        <div class="mb-4">
+            <div class="fw-semibold small text-uppercase text-muted mb-2">Osnovne funkcionalnosti</div>
+            <ul class="list-unstyled small mb-0 vstack gap-1">
+                <li>• Pregled i upravljanje plesnim stilovima</li>
+                <li>• Evidencija plesnih grupa po uzrastima, nivoima i trenerima</li>
+                <li>• Zakazivanje treninga po salama, prijave članova i status prisustva</li>
+                <li>• Mesečne članarine, praćenje uplata i uloge (Admin, Trener, Član)</li>
+            </ul>
         </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card h-100">
-            <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Grupe</h5>
-                <p class="card-text text-muted">Formiranje grupa, dodela trenera, kapaciteta i mesečne cene.</p>
-                <a asp-controller="Grupe" asp-action="Index" class="btn btn-primary mt-auto">Otvori grupe</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-4">
-        <div class="card h-100">
-            <div class="card-body d-flex flex-column">
-            <h5 class="card-title">Treninzi</h5>
-            <p class="card-text text-muted">Zakazivanje treninga po grupama, salama i terminima.</p>
-           <a asp-controller="Treninzi" asp-action="Index" class="btn btn-primary mt-auto">Otvori treninge</a>
         
+        <div class="d-grid gap-2">
+            <a class="btn btn-primary py-2 fw-semibold" asp-controller="Grupe" asp-action="Index">Pregledaj grupe</a>
+            <a class="btn btn-outline-primary py-2 fw-semibold" asp-controller="Treninzi" asp-action="Index">Raspored treninga</a>
             </div>
         </div>
     </div>
-    <div class="col-md-6">
-        <div class="card h-100">
-            <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Prijave na trening</h5>
-                <p class="card-text text-muted">Evidencija prijava članova, promena statusa i praćenje kapaciteta.</p>
-                <a asp-controller="Prijave" asp-action="Index" class="btn btn-outline-primary mt-auto">Otvori prijave</a>
-            </div>
-        </div>
-    </div>
-    <div class="col-md-6">
-        <div class="card h-100">
-            <div class="card-body d-flex flex-column">
-                <h5 class="card-title">Članarine</h5>
-                <p class="card-text text-muted">Evidencija perioda članarina, iznosa i statusa uplate.</p>
-                <a asp-controller="Clanarine" asp-action="Index" class="btn btn-outline-primary mt-auto">Otvori članarine</a>
-            </div>
-        </div>
-    </div>
-</div>

@@ -1,9 +1,9 @@
 ﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
-using Microsoft.EntityFrameworkCore;
+using PlesniStudioBLL.DTOs;
 using PlesniStudioBLL.Services;
-using PlesniStudioDAL.Data;
+using PlesniStudioMVC.Models;
 
 namespace PlesniStudioMVC.Controllers;
 
@@ -11,64 +11,64 @@ public class PrijaveController : Controller
 {
     private readonly PrijavaNaTreningService _prijavaService;
     private readonly TreningService _treningService;
-    private readonly PlesniStudioDbContext _context;
+    private readonly KorisnikService _korisnikService;
 
-    public PrijaveController (PrijavaNaTreningService prijavaService, TreningService treningService, PlesniStudioDbContext context)
+    public PrijaveController (
     {
         _prijavaService = prijavaService;
         _treningService = treningService;
-        _context = context;
+        _korisnikService = korisnikService;
     }
 
     public async Task<IActionResult>Index(int? treningId, string? status)
     {
         var prijave = await _prijavaService.GetAllAsync();
 
-        if(treningId.HasValue && treningId.Value>0)
+        if (treningId.HasValue && treningId.Value > 0)
         {
             prijave = prijave.Where(p => p.TreningId == treningId.Value).ToList();
         }
 
-        if(!string.IsNullOrWhiteSpace(status))
+        if (!string.IsNullOrWhiteSpace(status))
         {
             prijave = prijave.Where(p => p.Status == status).ToList();
         }
         var treninzi = await _treningService.GetAllAsync();
         var stavkeTreninga = treninzi.Select ( t=> new
-        { t.Id,
-        Prikaz = $"{t.DatumVremePocetka:dd.MM.yyyy HH:mm} - {(t.Grupa?.Naziv ?? "Grupa")} ({t.Sala})"
+        { 
+            t.Id,
         });
 
         ViewBag.FilterTreninzi = new SelectList(stavkeTreninga, "Id", "Prikaz", treningId);
         ViewBag.IzabraniStatus = status;
 
-        return View(prijave);
+        return View(prijave.Select(MapToVm).ToList());
     }
 
     [HttpGet]
    public async Task<IActionResult>Create()
     {
         await PopuniListeAsync();
-        return View();
+        return View(new PrijavaViewModel());
     }
 
     [HttpPost]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Create(string clanId, int treningId)
+    public async Task<IActionResult> Create(PrijavaViewModel model)
     {
-        if (string.IsNullOrWhiteSpace(clanId) || treningId <= 0)
+        if (string.IsNullOrWhiteSpace(model.ClanId) || model.TreningId <= 0)
         {
             ModelState.AddModelError(string.Empty, "Izaberi člana i trening.");
-            await PopuniListeAsync(clanId, treningId);
-            return View();
+            await PopuniListeAsync(model.ClanId, model.TreningId);
+            return View(model);
         }
 
-        var (ok, error) = await _prijavaService.CreateAsync(clanId, treningId);
+        var (ok, error) = await _prijavaService.CreateAsync(model.ClanId, model.TreningId);
         if(!ok)
         {
             ModelState.AddModelError(string.Empty, error ?? "Greška pri čuvanju prijave.");
-            await PopuniListeAsync(clanId, treningId);
-            return View();
+            await PopuniListeAsync(model.ClanId, model.TreningId);
+            return View(model);
         }
         return RedirectToAction(nameof(Index));
     }
@@ -94,38 +94,19 @@ public class PrijaveController : Controller
         return RedirectToAction(nameof(Index));
     }
 
-    private async Task PopuniListeAsync(string?izabraniClanId=null, int? izabraniTreningId=null)
+    private async Task PopuniListeAsync(string? izabraniClanId = null, int? izabraniTreningId = null)
     {
-        var clanoviRaw = await _context.Users
-            .OrderBy(u => u.Prezime)
-            .ThenBy(u => u.Ime)
-            .Select(u => new
-            {
-                u.Id,
-                Ime = u.Ime ?? "",
-                Prezime = u.Prezime ?? "",
-                UserName = u.UserName ?? ""
-            })
-            .ToListAsync();
-
-        var clanovi= clanoviRaw.Select(u=> new
-        {
-            u.Id,
-            PunoIme = string.IsNullOrWhiteSpace($"{u.Ime} {u.Prezime}".Trim())
-                ? u.UserName
-                : $"{u.Ime} {u.Prezime}".Trim()
-        });
-
-        ViewBag.Clanovi = new SelectList(clanovi, "Id", "PunoIme", izabraniClanId);
+        var clanovi = await _korisnikService.GetClanoviAsync();
+        ViewBag.Clanovi = new SelectList(clanovi, "Id", "Prikaz", izabraniClanId);
 
         var treninzi = await _treningService.GetAllAsync();
-        var stavkeTreninga = treninzi.Select(t=> new
+        var stavkeTreninga = treninzi.Select(t => new
         {
             t.Id,
-            Prikaz = $"{t.DatumVremePocetka:dd.MM.yyyy HH:mm} - {(t.Grupa?.Naziv ?? "Grupa")} ({t.Sala})"
+            Prikaz = $"{t.DatumVremePocetka:dd.MM.yyyy HH:mm} - {(string.IsNullOrWhiteSpace(t.GrupaNaziv) ? "Grupa" : t.GrupaNaziv)} ({t.Sala})"
         });
 
         ViewBag.Treninzi = new SelectList(stavkeTreninga, "Id", "Prikaz", izabraniTreningId);
 
-    }
+    private static PrijavaViewModel MapToVm(PrijavaNaTreningDto dto) => new()
 }

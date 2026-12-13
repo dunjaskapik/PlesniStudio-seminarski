@@ -13,7 +13,7 @@ namespace PlesniStudioMVC.Controllers
         private readonly PrijavaNaTreningService _prijavaService;
         private readonly ClanarinaService _clanarinaService;
 
-        public HomeController( PlesniStilService stilService, GrupaService grupaService, TreningService treningService, PrijavaNaTreningService prijavaService, ClanarinaService clanarinaService)
+        public HomeController(
         {
             _stilService = stilService;
             _grupaService = grupaService;
@@ -23,16 +23,11 @@ namespace PlesniStudioMVC.Controllers
         }
         public async Task<IActionResult> Index()
         {
-            if (User.Identity?.IsAuthenticated != true)
-            {
-                return RedirectToAction("Dobrodosli", "Nalog");
-            }
-
             var stilovi = await _stilService.GetAllAsync();
             var grupe = await _grupaService.GetAllAsync();
             var treninzi = await _treningService.GetAllAsync();
             var prijave = await _prijavaService.GetAllAsync();
-            var clanarine= await _clanarinaService.GetAllAsync();
+            var clanarine = await _clanarinaService.GetAllAsync();
 
             ViewBag.BrojStilova = stilovi.Count;
             ViewBag.BrojGrupa = grupe.Count;
