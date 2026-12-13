@@ -1,10 +1,9 @@
-﻿@model PlesniStudioDAL.Entities.Clanarina
+﻿@model PlesniStudioMVC.Models.ClanarinaViewModel
 
 @{
     ViewData["Title"] = "Nova članarina";
     var clanovi = ViewBag.Clanovi as SelectList;
     var grupe = ViewBag.Grupe as SelectList;
-
 }
 <h1>Nova članarina</h1>
 
@@ -22,7 +21,7 @@
     <div class="mb-3">
         <label asp-for="GrupaId" class="form-label">Grupa</label>
         <select asp-for="GrupaId" asp-items="grupe" class="form-select">
-            <option value="">--Izaberi grupu</option>
+            <option value="">--Izaberi grupu--</option>
         </select>
         <span asp-validation-for="GrupaId" class="text-danger"></span>
     </div>
@@ -52,5 +51,4 @@
 
     <button type="submit" class="btn btn-primary">Sačuvaj</button>
     <a asp-action="Index" class="btn btn-secondary">Nazad</a>
-
 </form>

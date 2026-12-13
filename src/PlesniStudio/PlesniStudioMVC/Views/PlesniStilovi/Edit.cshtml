@@ -1,4 +1,4 @@
-﻿@model PlesniStudioDAL.Entities.PlesniStil
+﻿@model PlesniStudioMVC.Models.PlesniStilViewModel
 
 @{
     ViewData["Title"] = "Izmena plesnog stila";
@@ -21,7 +21,7 @@
         <span asp-validation-for="Opis" class="text-danger"></span>
     </div>
 
-    <div class="mb-3">
+    <div class="form-check mb-3">
         <input asp-for="Aktivan" class="form-check-input" />
         <label asp-for="Aktivan" class="form-check-label"></label>
     </div>

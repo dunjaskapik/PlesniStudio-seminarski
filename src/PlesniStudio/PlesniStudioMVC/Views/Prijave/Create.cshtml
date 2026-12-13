@@ -10,20 +10,19 @@
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
     <div class="mb-3">
-        <label for="clanId" class="form-label">Član</label>
-        <select id="clanId" name="clanId" asp-items="clanovi" class="form-select">
-            <option value="">--Izaberi člana</option>
+        <label asp-for="ClanId" class="form-label">Član</label>
+        <select asp-for="ClanId" asp-items="clanovi" class="form-select">
+            <option value="">--Izaberi člana--</option>
         </select>
     </div>
 
     <div class="mb-3">
-        <label for="treningId" class="form-label">Trening</label>
-        <select id="treningId" name="treningId" asp-items="treninzi" class="form-select">
-            <option value="">--Izaberi trening</option>
+        <label asp-for="TreningId" class="form-label">Trening</label>
+        <select asp-for="TreningId" asp-items="treninzi" class="form-select">
+            <option value="">--Izaberi trening--</option>
         </select>
     </div>
 
     <button type="submit" class="btn btn-primary">Prijavi</button>
     <a asp-action="Index" class="btn btn-secondary">Nazad</a>
-
 </form>

@@ -1,4 +1,4 @@
-﻿@model PlesniStudioDAL.Entities.Grupa
+﻿@model PlesniStudioMVC.Models.GrupaViewModel
 
 @{
     ViewData["Title"] = "Izmena grupe";
@@ -13,7 +13,7 @@
 
     <div class="mb-3">
         <label asp-for="Naziv" class="form-label"></label>
-        <input asp-for="Naziv" class=" form-control" />
+        <input asp-for="Naziv" class="form-control" />
 <span asp-validation-for="Naziv" class="text-danger"></span>
     </div>
 
@@ -34,11 +34,10 @@
     </div>
 
     <div class="mb-3">
-        <label asp-for="MaxKapacitet" class="form-labe"></label>
+        <label asp-for="MaxKapacitet" class="form-label"></label>
             <input asp-for="MaxKapacitet" class="form-control" />
             <span asp-validation-for="MaxKapacitet" class="text-danger"></span>
     </div>
-
 
     <div class="mb-3">
         <label asp-for="MesecnaCena" class="form-label"></label>
@@ -52,7 +51,7 @@
         <span asp-validation-for="Opis" class="text-danger"></span>
     </div>
 
-    <div class="mb-3">
+    <div class="form-check mb-3">
         <input asp-for="Aktivna" class="form-check-input" />
         <label asp-for="Aktivna" class="form-check-label"></label>
     </div>

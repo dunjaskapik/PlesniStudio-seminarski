@@ -1,4 +1,4 @@
-﻿@model PlesniStudioDAL.Entities.Trening
+﻿@model PlesniStudioMVC.Models.TreningViewModel
 
 @{
     ViewData["Title"] = "Izmena treninga";
@@ -14,7 +14,7 @@
     <div class="mb-3">
         <label asp-for="GrupaId" class="form-label">Grupa</label>
         <select asp-for="GrupaId" asp-items="grupe" class="form-select">
-            <option value="">--Izaberi grupu</option>
+            <option value="">--Izaberi grupu--</option>
         </select>
         <span asp-validation-for="GrupaId" class="text-danger"></span>
     </div>
