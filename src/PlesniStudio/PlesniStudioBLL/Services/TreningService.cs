@@ -1,9 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using PlesniStudioDAL.Data;
 using PlesniStudioDAL.Entities;
-using System.ComponentModel;
-using System.Reflection;
-using System.Security.AccessControl;
 
 namespace PlesniStudioBLL.Services;
 
@@ -16,16 +13,16 @@ public class TreningService
         _context = context;
     }
 
-    public async Task<List<Trening>> GetAllAsync()
+    public async Task<List<TreningDto>> GetAllAsync()
     {
         return await _context.Treninzi
-            .Include(t=>t.Grupa)
-                .ThenInclude(g=>g.PlesniStil)
-            .OrderByDescending(t=>t.DatumVremePocetka)
+            .Include(t => t.Grupa)
+                .ThenInclude(g => g.PlesniStil)
+            .OrderByDescending(t => t.DatumVremePocetka)
             .ToListAsync();
     }
 
-    public async Task<List<Trening>> GetGrupaAsync(int grupaId)
+    public async Task<List<TreningDto>> GetGrupaAsync(int grupaId)
     {
         return await _context.Treninzi
             .Include(t => t.Grupa)
@@ -34,23 +31,23 @@ public class TreningService
             .ToListAsync();
     }
 
-    public async Task<Trening?> GetByIdAsync(int id)
+    public async Task<TreningDto?> GetByIdAsync(int id)
     {
         return await _context.Treninzi
             .Include(t => t.Grupa)
                 .ThenInclude(g => g.PlesniStil)
             .Include(t => t.Prijave)
                 .ThenInclude(p => p.Clan)
-            .FirstOrDefaultAsync(t => t.Id == id);
+            .Where(t => t.Id == id)
     }
 
-    public async Task<(bool Ok, string? Error)> CreateAsync(Trening trening)
+    public async Task<(bool Ok, string? Error)> CreateAsync(TreningDto dto)
     {
-        bool grupaExists = await _context.Grupe.AnyAsync(g => g.Id == trening.GrupaId);
+        bool grupaExists = await _context.Grupe.AnyAsync(g => g.Id == dto.GrupaId);
         if (!grupaExists)
             return (false, "Izabrana grupa ne postoji.");
 
-        if (trening.MaxBrojClanova <= 0)
+        if (dto.MaxBrojClanova <= 0)
             return (false, "Maksimalan broj članova mora biti veći od 0.");
 
         _context.Treninzi.Add(trening);
@@ -58,29 +55,29 @@ public class TreningService
         return (true, null);
     }
 
-    public async Task <(bool Ok, string? Error)>UpdateAsync(Trening trening)
+    public async Task <(bool Ok, string? Error)>UpdateAsync(TreningDto dto)
     {
         var existing = await _context.Treninzi
            .Include(t => t.Prijave)
-           .FirstOrDefaultAsync(t => t.Id == trening.Id);
+           .FirstOrDefaultAsync(t => t.Id == dto.Id);
 
         if (existing is null)
             return (false, "Trening nije pronađen.");
 
-        bool grupaExists = await _context.Grupe.AllAsync(g => g.Id == trening.GrupaId);
+        bool grupaExists = await _context.Grupe.AllAsync(g => g.Id == dto.GrupaId);
         if (!grupaExists)
             return (false, "Izabrana grupa ne postoji.");
 
-        if (trening.MaxBrojClanova <= 0)
+        if (dto.MaxBrojClanova <= 0)
             return (false, "Maksimalan broj članova mora biti veći od 0.");
 
-        if (trening.MaxBrojClanova < existing.Prijave.Count)
+        if (dto.MaxBrojClanova < existing.Prijave.Count)
             return (false, $"Nije moguće smanjiti kapacitet ispod broja već prijavljenih članova ({existing.Prijave.Count}).");
 
-        existing.GrupaId = trening.GrupaId;
-        existing.DatumVremePocetka = trening.DatumVremePocetka;
-        existing.Sala = string.IsNullOrWhiteSpace(trening.Sala) ? existing.Sala : trening.Sala.Trim();
-        existing.MaxBrojClanova = trening.MaxBrojClanova;
+        existing.GrupaId = dto.GrupaId;
+        existing.DatumVremePocetka = dto.DatumVremePocetka;
+        existing.Sala = string.IsNullOrWhiteSpace(dto.Sala) ? existing.Sala : dto.Sala.Trim();
+        existing.MaxBrojClanova = dto.MaxBrojClanova;
 
         await _context.SaveChangesAsync();
         return (true, null);

@@ -1,13 +1,12 @@
 using Microsoft.AspNetCore.Mvc;
 using PlesniStudioBLL.Services;
 using PlesniStudioMVC.Models;
-using System.Diagnostics;
 
-namespace PlesniStudioMVC.Controllers
-{
+namespace PlesniStudioMVC.Controllers;
+
     public class HomeController : Controller
     {
-        private readonly PlesniStilService _stilService;
+    private readonly PlesniStilService _plesniStilService;
         private readonly GrupaService _grupaService;
         private readonly TreningService _treningService;
         private readonly PrijavaNaTreningService _prijavaService;
@@ -15,7 +14,7 @@ namespace PlesniStudioMVC.Controllers
 
         public HomeController(
         {
-            _stilService = stilService;
+        _plesniStilService = plesniStilService;
             _grupaService = grupaService;
             _treningService = treningService;
             _prijavaService = prijavaService;
@@ -23,23 +22,15 @@ namespace PlesniStudioMVC.Controllers
         }
         public async Task<IActionResult> Index()
         {
-            var stilovi = await _stilService.GetAllAsync();
-            var grupe = await _grupaService.GetAllAsync();
-            var treninzi = await _treningService.GetAllAsync();
-            var prijave = await _prijavaService.GetAllAsync();
-            var clanarine = await _clanarinaService.GetAllAsync();
-
-            ViewBag.BrojStilova = stilovi.Count;
-            ViewBag.BrojGrupa = grupe.Count;
-            ViewBag.BrojTreninga = treninzi.Count;
-            ViewBag.BrojPrijava = prijave.Count;
-            ViewBag.BrojClanarina = clanarine.Count;
-
-            return View();
+        if (User.Identity?.IsAuthenticated == true)
+        {
+            ViewBag.BrojStilova = (await _plesniStilService.GetAllAsync()).Count;
+            ViewBag.BrojGrupa = (await _grupaService.GetAllAsync()).Count;
+            ViewBag.BrojTreninga = (await _treningService.GetAllAsync()).Count;
+            ViewBag.BrojPrijava = (await _prijavaService.GetAllAsync()).Count;
+            ViewBag.BrojClanarina = (await _clanarinaService.GetAllAsync()).Count;
         }
 
-        public IActionResult Privacy()
-        {
             return View();
         }
 
@@ -49,4 +40,3 @@ namespace PlesniStudioMVC.Controllers
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
     }
-}

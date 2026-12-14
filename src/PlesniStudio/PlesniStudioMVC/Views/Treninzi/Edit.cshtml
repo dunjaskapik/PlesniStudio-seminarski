@@ -2,41 +2,38 @@
 
 @{
     ViewData["Title"] = "Izmena treninga";
-    var grupe = ViewBag.Grupe as SelectList;
 }
 
 <h1>Izmena treninga</h1>
 
 <form asp-action="Edit" method="post">
     <input type="hidden" asp-for="Id" />
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <input type="hidden" name="grupaId" value="@ViewBag.GrupaId" />
 
     <div class="mb-3">
         <label asp-for="GrupaId" class="form-label">Grupa</label>
-        <select asp-for="GrupaId" asp-items="grupe" class="form-select">
-            <option value="">--Izaberi grupu--</option>
-        </select>
+        <select asp-for="GrupaId" asp-items="ViewBag.Grupe" class="form-select"></select>
         <span asp-validation-for="GrupaId" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
-        <label asp-for="DatumVremePocetka" class="form-label"></label>
-        <input asp-for="DatumVremePocetka" type="datetime-local" class="form-control" />
+        <label asp-for="DatumVremePocetka" class="form-label">Datum i vreme početka</label>
+        <input asp-for="DatumVremePocetka" type="datetime-local" class="form-control" asp-format="{0:yyyy-MM-ddTHH:mm}" />
         <span asp-validation-for="DatumVremePocetka" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
-        <label asp-for="Sala" class="form-label"></label>
+        <label asp-for="Sala" class="form-label">Sala</label>
         <input asp-for="Sala" class="form-control" />
         <span asp-validation-for="Sala" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
-        <label asp-for="MaxBrojClanova" class="form-label"></label>
-        <input asp-for="MaxBrojClanova" class="form-control" />
+        <label asp-for="MaxBrojClanova" class="form-label">Maksimalan broj članova</label>
+        <input asp-for="MaxBrojClanova" type="number" class="form-control" />
         <span asp-validation-for="MaxBrojClanova" class="text-danger"></span>
     </div>
 
     <button type="submit" class="btn btn-primary">Sačuvaj izmene</button>
-    <a asp-action="Index" class="btn btn-secondary">Nazad</a>
+    <a asp-action="Index" asp-route-grupaId="@ViewBag.GrupaId" class="btn btn-secondary">Nazad</a>
 </form>
