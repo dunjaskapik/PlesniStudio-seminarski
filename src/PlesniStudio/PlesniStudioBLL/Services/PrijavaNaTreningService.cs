@@ -13,7 +13,7 @@ public class PrijavaNaTreningService
         _context = context;
     }
 
-    public async Task<List<PrijavaNaTrening>>GetAllAsync()
+    public async Task<List<PrijavaNaTreningDto>> GetAllAsync()
     {
         return await _context.PrijaveNaTrening
             .Include(p => p.Clan)
@@ -23,7 +23,7 @@ public class PrijavaNaTreningService
             .ToListAsync();
     }
 
-    public async Task<List<PrijavaNaTrening>>GetByTreningAsync(int treningId)
+    public async Task<List<PrijavaNaTreningDto>> GetByTreningAsync(int treningId)
     {
         return await _context.PrijaveNaTrening
             .Include(p => p.Clan)
@@ -32,7 +32,7 @@ public class PrijavaNaTreningService
             .ToListAsync();
     }
 
-    public async Task<List<PrijavaNaTrening>> GetByClanAsync(string clanId)
+    public async Task<List<PrijavaNaTreningDto>> GetByClanAsync(string clanId)
     {
         return await _context.PrijaveNaTrening
         .Include(p => p.Trening)
@@ -41,13 +41,13 @@ public class PrijavaNaTreningService
         .OrderByDescending(p => p.VremePrijave)
         .ToListAsync();
     }
-     public async Task<PrijavaNaTrening?> GetByIdAsync(int id)
+
     {
         return await _context.PrijaveNaTrening
         .Include(p => p.Clan)
         .Include(p => p.Trening)
             .ThenInclude(t => t.Grupa)
-         .FirstOrDefaultAsync(p => p.Id == id);
+            .Where(p => p.Id == id)
     }
 
     public async Task<(bool Ok, string? Error)> CreateAsync(string clanId, int treningId)
@@ -71,8 +71,8 @@ public class PrijavaNaTreningService
             return (false, "Član je već prijavljen na ovaj trening.");
 
         int activeCount = trening.Prijave.Count(p => p.Status != "Otkazano");
-        if (trening.Grupa is not null && activeCount >= trening.Grupa.MaxKapacitet)
-            return (false, "Popunjen je maksimalan broj članova za grupu.");
+        if (activeCount >= trening.MaxBrojClanova || (trening.Grupa is not null && activeCount >= trening.Grupa.MaxKapacitet))
+            return (false, "Popunjen je maksimalan broj članova za trening/grupu.");
 
         var prijava = new PrijavaNaTrening
         {
@@ -101,7 +101,7 @@ public class PrijavaNaTreningService
         return (true, null);
     }
 
-    public async Task<(bool Ok, string?Error)>DeleteAsync(int id)
+    public async Task<(bool Ok, string? Error)> DeleteAsync(int id)
     {
         var prijava = await _context.PrijaveNaTrening.FindAsync(id);
         if (prijava is null)

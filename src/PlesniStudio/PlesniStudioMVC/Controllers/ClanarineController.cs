@@ -22,7 +22,7 @@ public class ClanarineController : Controller
 
     public async Task<IActionResult> Index(int? grupaId, string? status)
     {
-        var clanarine = await _clanarinaService.GetAllAsync();
+        var userId = User.FindFirstValue(ClaimTypes.NameIdentifier) ?? string.Empty;
 
         if (grupaId.HasValue && grupaId.Value > 0)
         {
@@ -38,7 +38,6 @@ public class ClanarineController : Controller
             clanarine = clanarine.Where(c => !c.Placeno).ToList();
         }
 
-        var grupe = await _grupaService.GetAllAsync();
         var stavkeGrupa = grupe.Select(g => new
         {
             g.Id,
@@ -111,7 +110,6 @@ public class ClanarineController : Controller
         var clanovi = await _korisnikService.GetClanoviAsync();
         ViewBag.Clanovi = new SelectList(clanovi, "Id", "Prikaz", izabraniClanId);
 
-        var grupe = await _grupaService.GetAllAsync();
         var stavkeGrupa = grupe.Select(g => new
         {
             g.Id,

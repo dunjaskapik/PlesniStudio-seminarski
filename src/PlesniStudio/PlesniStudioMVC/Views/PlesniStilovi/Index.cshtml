@@ -1,8 +1,8 @@
-﻿@model IEnumerable<PlesniStudioDAL.Entities.PlesniStil>
+﻿@model IEnumerable<PlesniStudioMVC.Models.PlesniStilViewModel>
 
 @{
     ViewData["Title"] = "Plesni stilovi";
-    bool mozeUredjivati = User.IsInRole("Admin") || User.IsInRole("Trener");
+bool jeAdmin = User.IsInRole("Admin");
 }
 
 <h1>Plesni stilovi</h1>
@@ -12,7 +12,7 @@
     <div class="alert alert-danger">@error</div>
 }
 
-@if (mozeUredjivati)
+@if (TempData["Success"] is string success)
 {
     <p>
         <a asp-action="Create" class="btn btn-primary">Novi plesni stil</a>
@@ -25,7 +25,7 @@
             <th>Naziv</th>
             <th>Opis</th>
             <th>Aktivan</th>
-            @if (mozeUredjivati)
+            @if (jeAdmin)
             {
                 <th></th>
             }
@@ -38,11 +38,10 @@
                 <td>@stil.Naziv</td>
                 <td>@stil.Opis</td>
                 <td>@(stil.Aktivan ? "Da" : "Ne")</td>
-                @if (mozeUredjivati)
+                @if (jeAdmin)
                 {
                     <td class="text-end">
                         <a asp-action="Edit" asp-route-id="@stil.Id" class="btn btn-sm btn-warning">Izmeni</a>
-                        @if (User.IsInRole("Admin"))
                         {
                             <form asp-action="Delete" asp-route-id="@stil.Id" method="post" class="d-inline" onsubmit="return confirm('Da li sigurno želite da obrišete ovaj stil?');">
                                 <button type="submit" class="btn btn-sm btn-danger">Obriši</button>
