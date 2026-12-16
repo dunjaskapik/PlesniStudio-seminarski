@@ -1,0 +1,90 @@
+﻿@model PlesniStudioMVC.Models.GenerisiRasporedViewModel
+
+@{
+    ViewData["Title"] = "Generiši raspored treninga";
+    var dani = new List<(DayOfWeek Dan, string Naziv)>
+    {
+        (DayOfWeek.Monday, "Ponedeljak"),
+        (DayOfWeek.Tuesday, "Utorak"),
+        (DayOfWeek.Wednesday, "Sreda"),
+        (DayOfWeek.Thursday, "Četvrtak" ),
+        (DayOfWeek.Friday, "Petak"),
+        (DayOfWeek.Saturday,"Subota"),
+        (DayOfWeek.Sunday, "Nedelja")
+    };
+}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-7">
+        <div class="pulse-card p-4">
+            <h2 class="pulse-title mb-1">Generiši raspored treninga</h2>
+            <p class="text-muted mb-4">Automatsko kreiranje termina po izabranim danima u nedelji za zadati period.</p>
+
+            <form asp-action="Generisi" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="GrupaId" class="form-label fw-semibold">Grupa</label>
+                    <select asp-for="GrupaId" asp-items="ViewBag.Grupe" class="form-select">
+                        <option value="">-- Izaberi grupu --</option>
+                    </select>
+                    <span asp-validation-for="GrupaId" class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold d-block">Dani u nedelji</label>
+                    <div class="d-flex flex-wrap gap-3">
+                        @foreach (var item in dani)
+                        {
+                            var isChecked = Model.IzabraniDani != null && Model.IzabraniDani.Contains(item.Dan);
+                            <div class="form-check">
+                                <input class="form-check-input"
+                                       type="checkbox"
+                                       name="IzabraniDani"
+                                       value="@item.Dan"
+                                       id="dan_@item.Dan"
+                                @(isChecked ? "checked" : "") />
+                                <label class="form-check-label" for="dan_@item.Dan">@item.Naziv</label>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="DatumOd" class="form-label fw-semibold">Datum od</label>
+                        <input asp-for="DatumOd" type="date" class="form-control" />
+                        <span asp-validation-for="DatumOd" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="DatumDo" class="form-label fw-semibold">Datum do</label>
+                        <input asp-for="DatumDo" type="date" class="form-control" />
+                        <span asp-validation-for="DatumDo" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="VremePocetka" class="form-label fw-semibold">Vreme početka</label>
+                        <input asp-for="VremePocetka" type="time" class="form-control" />
+                        <span asp-validation-for="VremePocetka" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="Sala" class="form-label fw-semibold">Sala</label>
+                        <input asp-for="Sala" class="form-control" placeholder="Sala 1" />
+                        <span asp-validation-for="Sala" class="text-danger"></span>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label asp-for="MaxBrojClanova" class="form-label fw-semibold">Max članova</label>
+                        <input asp-for="MaxBrojClanova" type="number" class="form-control" />
+                        <span asp-validation-for="MaxBrojClanova" class="text-danger"></span>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-2 mt-3">
+                    <button type="submit" class="btn btn-primary">Generiši termine</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary">Nazad</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

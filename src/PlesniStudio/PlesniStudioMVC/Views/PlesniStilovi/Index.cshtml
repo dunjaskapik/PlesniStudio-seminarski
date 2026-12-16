@@ -14,6 +14,11 @@ bool jeAdmin = User.IsInRole("Admin");
 
 @if (TempData["Success"] is string success)
 {
+    <div class="alert alert-success">@success</div>
+}
+
+@if (jeAdmin)
+{
     <p>
         <a asp-action="Create" class="btn btn-primary">Novi plesni stil</a>
     </p>
@@ -24,6 +29,7 @@ bool jeAdmin = User.IsInRole("Admin");
         <tr>
             <th>Naziv</th>
             <th>Opis</th>
+            <th>Broj grupa</th>
             <th>Aktivan</th>
             @if (jeAdmin)
             {
@@ -37,16 +43,17 @@ bool jeAdmin = User.IsInRole("Admin");
             <tr>
                 <td>@stil.Naziv</td>
                 <td>@stil.Opis</td>
+                <td>@stil.BrojGrupa</td>
                 <td>@(stil.Aktivan ? "Da" : "Ne")</td>
                 @if (jeAdmin)
                 {
                     <td class="text-end">
                         <a asp-action="Edit" asp-route-id="@stil.Id" class="btn btn-sm btn-warning">Izmeni</a>
-                        {
+                        
                             <form asp-action="Delete" asp-route-id="@stil.Id" method="post" class="d-inline" onsubmit="return confirm('Da li sigurno želite da obrišete ovaj stil?');">
                                 <button type="submit" class="btn btn-sm btn-danger">Obriši</button>
                             </form>
-                        }
+                        
                     </td>
                 }
             </tr>

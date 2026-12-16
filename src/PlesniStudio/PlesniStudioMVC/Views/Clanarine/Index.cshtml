@@ -1,4 +1,4 @@
-@model IEnumerable<PlesniStudioDAL.Entities.Clanarina>
+@model IEnumerable<PlesniStudioMVC.Models.ClanarinaViewModel>
 
 @{
     ViewData["Title"] = "Članarine";
@@ -57,8 +57,8 @@
         @foreach (var c in Model)
         {
             <tr>
-                <td>@(c.Clan is not null ? $"{c.Clan.Ime} {c.Clan.Prezime}".Trim() : c.ClanId)</td>
-                <td>@c.Grupa?.Naziv</td>
+                <td>@c.ClanPrikaz</td>
+                <td>@c.GrupaNaziv</td>
                 <td>@c.DatumOd.ToString("dd.MM.yyyy") - @c.DatumDo.ToString("dd.MM.yyyy")</td>
                 <td>@c.Iznos</td>
                 <td>@(c.Placeno ? "Plaćeno" : "Neplaćeno")</td>

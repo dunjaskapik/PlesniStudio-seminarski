@@ -1,4 +1,5 @@
-﻿@model PlesniStudioDAL.Entities.Grupa
+﻿@model PlesniStudioMVC.Models.GrupaViewModel
+
 @{
     ViewData["Title"] = "Nova grupa";
 }
@@ -13,7 +14,7 @@
         <span asp-validation-for="Naziv" class="text-danger"></span>
     </div>
 
-    <div class=""mb-3">
+    <div class="mb-3">
         <label asp-for="PlesniStilId" class="form-label">Plesni stil</label>
         <select asp-for="PlesniStilId" asp-items="ViewBag.PlesniStilovi" class="form-select">
             <option value="">--Izaberi stil--</option>
@@ -49,7 +50,7 @@
 
     <div class="form-check mb-3">
         <input asp-for="Aktivna" class="form-check-input" />
-        <label asp-for ="Aktivna" class="form-check-label"></label>
+        <label asp-for="Aktivna" class="form-check-label"></label>
     </div>
 
     <button type="submit" class="btn btn-primary">Sačuvaj</button>

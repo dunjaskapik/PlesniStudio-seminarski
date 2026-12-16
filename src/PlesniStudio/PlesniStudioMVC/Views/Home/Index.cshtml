@@ -1,29 +1,119 @@
 ﻿@{
-    ViewData["Title"] = "Početna stranica";
+    ViewData["Title"] = "Početna";
+    bool jeUlogovan = User.Identity?.IsAuthenticated == true;
+    bool jeAdmin = User.IsInRole("Admin");
+    bool jeTrener = User.IsInRole("Trener");
+    bool jeClan = User.IsInRole("Clan") && !jeAdmin && !jeTrener;
+
+    string naslovPrijava = jeClan
+        ? "Moje prijave na treninge"
+        : (jeTrener ? "Prijave na treninge (moje grupe)" : "Prijave na trening");
+
+    string naslovClanarina = jeClan
+        ? "Moje članarine"
+        : (jeTrener ? "Članarine (moje grupe)" : "Članarine");
 }
 
-<div class="d-flex justify-content-center align-items-center py-4">
-    <div class="card shadow-sm border-0 rounded-4 p-4 p-md-5" style="max-width: 560px; width: 100%;">
-        <div class="text-center mb-3">
-            <span class="badge rounded-pill px-3 py-2 mb-2" style="background-color: #fde8ef; color: #c2255c;">
-    </p>
-</div>
+@if (!jeUlogovan)
+{
+    <div class="d-flex justify-content-center align-items-center py-4">
+        <div class="pulse-card p-4 p-md-5" style="max-width: 600px; width: 100%;">
+            <div class="text-center">
+                <span class="badge rounded-pill px-3 py-2 mb-3" style="background-color: #fbe6ec; color: #b82952; font-weight: 600;">
+                    Početna stranica 
+                </span>
+                <h1 class="pulse-title mb-2" style="color: #b82952;">Pulse Dance Studio</h1>
+                <p class="text-muted mb-0">
+                    Plesni programi za decu, mlade i odrasle — evidencija stilova, grupa, treninga, prijava i članarina.
+                </p>
+            </div>
 
-        <hr class="my-3" />
+            <hr class="my-4" />
 
-        <div class="mb-4">
-            <div class="fw-semibold small text-uppercase text-muted mb-2">Osnovne funkcionalnosti</div>
-            <ul class="list-unstyled small mb-0 vstack gap-1">
-                <li>• Pregled i upravljanje plesnim stilovima</li>
-                <li>• Evidencija plesnih grupa po uzrastima, nivoima i trenerima</li>
-                <li>• Zakazivanje treninga po salama, prijave članova i status prisustva</li>
-                <li>• Mesečne članarine, praćenje uplata i uloge (Admin, Trener, Član)</li>
+            <div class="text-uppercase text-muted small fw-semibold mb-2">Osnovne funkcionalnosti</div>
+            <ul class="mb-4 ps-3">
+                <li class="mb-1">Pregled i upravljanje plesnim stilovima</li>
+                <li class="mb-1">Evidencija plesnih grupa po uzrastima, nivoima i trenerima</li>
+                <li class="mb-1">Zakazivanje treninga po salama, prijave članova i status prisustva</li>
+                <li>Mesečne članarine, praćenje uplata i uloge (Admin, Trener, Član)</li>
             </ul>
-        </div>
-        
-        <div class="d-grid gap-2">
-            <a class="btn btn-primary py-2 fw-semibold" asp-controller="Grupe" asp-action="Index">Pregledaj grupe</a>
-            <a class="btn btn-outline-primary py-2 fw-semibold" asp-controller="Treninzi" asp-action="Index">Raspored treninga</a>
+
+            <div class="d-grid gap-2">
+                <a asp-controller="Grupe" asp-action="Index" class="btn btn-primary py-2">Pregledaj grupe</a>
+                <a asp-controller="Treninzi" asp-action="Index" class="btn btn-outline-primary py-2">Raspored treninga</a>
             </div>
         </div>
     </div>
+}
+else
+{
+    <div class="mb-4">
+        <h1 class="pulse-title mb-1">Pulse Dance Studio</h1>
+        <p class="text-muted mb-0">Pregled stanja u studiju i brzi pristup modulima.</p>
+    </div>
+
+    <div class="row g-3">
+        <div class="col-md-6 col-lg-4">
+            <a asp-controller="PlesniStilovi" asp-action="Index" class="text-decoration-none text-reset d-block h-100">
+                <div class="pulse-card p-4 h-100">
+                    <div class="text-muted small">Plesni stilovi</div>
+                    <div class="fs-2 fw-bold my-1">@ViewBag.BrojStilova</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <a asp-controller="Grupe" asp-action="Index" class="text-decoration-none text-reset d-block h-100">
+                <div class="pulse-card p-4 h-100">
+                    <div class="text-muted small">Grupe</div>
+                    <div class="fs-2 fw-bold my-1">@ViewBag.BrojGrupa</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+            <a asp-controller="Treninzi" asp-action="Index" class="text-decoration-none text-reset d-block h-100">
+                <div class="pulse-card p-4 h-100">
+                    <div class="text-muted small">Treninzi</div>
+                    <div class="fs-2 fw-bold my-1">@ViewBag.BrojTreninga</div>
+                </div>
+            </a>
+        </div>
+
+        <div class="col-md-6">
+            <div class="pulse-card p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="text-muted small">@naslovPrijava</div>
+                    <div class="fs-2 fw-bold my-1">@ViewBag.BrojPrijava</div>
+                </div>
+                <div class="d-flex gap-2 flex-wrap mt-3">
+                    <a asp-controller="Prijave" asp-action="Index" class="btn btn-sm btn-outline-primary">
+                        @(jeClan ? "Moje prijave" : "Pregled prijava")
+                    </a>
+                    @if (jeClan)
+                    {
+                        <a asp-controller="Prijave" asp-action="Create" class="btn btn-sm btn-primary">Prijavi se u grupu</a>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="pulse-card p-4 h-100 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="text-muted small">@naslovClanarina</div>
+                    <div class="fs-2 fw-bold my-1">@ViewBag.BrojClanarina</div>
+                </div>
+                <div class="d-flex gap-2 flex-wrap mt-3">
+                    <a asp-controller="Clanarine" asp-action="Index" class="btn btn-sm btn-outline-primary">
+                        @(jeClan ? "Moje članarine" : "Pregled članarina")
+                    </a>
+                    @if (jeAdmin)
+                    {
+                        <a asp-controller="Clanarine" asp-action="Create" class="btn btn-sm btn-primary">Članarina</a>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}

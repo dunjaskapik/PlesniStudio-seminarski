@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using PlesniStudioBLL.DTOs;
 using PlesniStudioDAL.Data;
 using PlesniStudioDAL.Entities;
 
@@ -8,75 +9,100 @@ public class PlesniStilService
 {
     private readonly PlesniStudioDbContext _context;
 
-    public PlesniStilService (PlesniStudioDbContext context)
+    public PlesniStilService(PlesniStudioDbContext context)
     {
         _context = context;
     }
 
-    public async Task<List<PlesniStil>> GetAllAsync()
+    public async Task<List<PlesniStilDto>> GetAllAsync()
     {
         return await _context.PlesniStilovi
-            .Include(s=>s.Grupe)
+            .Include(s => s.Grupe)
             .OrderBy(s => s.Naziv)
+            .Select(s => new PlesniStilDto
+            {
+                Id = s.Id,
+                Naziv = s.Naziv,
+                Opis = s.Opis,
+                Aktivan = s.Aktivan,
+                BrojGrupa = s.Grupe.Count
+            })
             .ToListAsync();
     }
 
-    public async Task<PlesniStil?> GetByIdAsync (int id) 
+    public async Task<PlesniStilDto?> GetByIdAsync(int id)
     {
         return await _context.PlesniStilovi
-            .Include(s=>s.Grupe)
-            .FirstOrDefaultAsync(s=>s.Id == id);
+            .Include(s => s.Grupe)
+            .Where(s => s.Id == id)
+            .Select(s => new PlesniStilDto
+            {
+                Id = s.Id,
+                Naziv = s.Naziv,
+                Opis = s.Opis,
+                Aktivan = s.Aktivan,
+                BrojGrupa = s.Grupe.Count
+            })
+            .FirstOrDefaultAsync();
     }
-     public async Task<(bool Ok, string? Error)> CreateAsync(PlesniStil stil)
-    {
-        stil.Naziv = stil.Naziv.Trim();
 
-        if (string.IsNullOrWhiteSpace(stil.Naziv))
+    public async Task<(bool Ok, string? Error)> CreateAsync(PlesniStilDto dto)
+    {
+        var naziv = (dto.Naziv ?? string.Empty).Trim();
+        if (string.IsNullOrWhiteSpace(naziv))
             return (false, "Naziv plesnog stila je obavezan.");
 
-        bool exists = await _context.PlesniStilovi
-            .AnyAsync (s=>s.Naziv.ToLower()==stil.Naziv.ToLower());
-
-        if (exists)
+        bool duplicate = await _context.PlesniStilovi
+            .AnyAsync(s => s.Naziv.ToLower() == naziv.ToLower());
+        if (duplicate)
             return (false, "Plesni stil sa tim nazivom već postoji.");
+
+        var stil = new PlesniStil
+        {
+            Naziv = naziv,
+            Opis = string.IsNullOrWhiteSpace(dto.Opis) ? null : dto.Opis.Trim(),
+            Aktivan = dto.Aktivan
+        };
 
         _context.PlesniStilovi.Add(stil);
         await _context.SaveChangesAsync();
         return (true, null);
     }
 
-    public async Task<(bool Ok, string? Error)> UpdateAsync(PlesniStil stil)
-    { 
-        var existing = await _context.PlesniStilovi.FindAsync(stil.Id);
+    public async Task<(bool Ok, string? Error)> UpdateAsync(PlesniStilDto dto)
+    {
+        var existing = await _context.PlesniStilovi.FindAsync(dto.Id);
         if (existing is null)
             return (false, "Plesni stil nije pronađen.");
 
-        stil.Naziv = stil.Naziv.Trim();
-        if (string.IsNullOrWhiteSpace(stil.Naziv))
+        var naziv = (dto.Naziv ?? string.Empty).Trim();
+        if (string.IsNullOrWhiteSpace(naziv))
             return (false, "Naziv plesnog stila je obavezan.");
 
         bool duplicate = await _context.PlesniStilovi
-            .AnyAsync(s => s.Id != stil.Id && s.Naziv.ToLower() == stil.Naziv.ToLower());
+            .AnyAsync(s => s.Id != dto.Id && s.Naziv.ToLower() == naziv.ToLower());
         if (duplicate)
             return (false, "Drugi plesni stil već koristi taj naziv.");
 
-        existing.Naziv = stil.Naziv;
-        existing.Opis = string.IsNullOrWhiteSpace(stil.Opis) ? null : stil.Opis.Trim();
+        existing.Naziv = naziv;
+        existing.Opis = string.IsNullOrWhiteSpace(dto.Opis) ? null : dto.Opis.Trim();
+        existing.Aktivan = dto.Aktivan;
 
         await _context.SaveChangesAsync();
         return (true, null);
     }
-    public async Task<(bool Ok, string? Error)>DeleteAsync(int id)
+
+    public async Task<(bool Ok, string? Error)> DeleteAsync(int id)
     {
         var stil = await _context.PlesniStilovi
-            .Include(s=>s.Grupe)
+            .Include(s => s.Grupe)
             .FirstOrDefaultAsync(s => s.Id == id);
 
         if (stil is null)
             return (false, "Plesni stil nije pronađen.");
 
         if (stil.Grupe.Any())
-            return (false, "Nije moguće obrisati plesni stil jer već ima formirane grupe.");
+            return (false, "Nije moguće obrisati plesni stil jer postoje grupe povezane sa njim.");
 
         _context.PlesniStilovi.Remove(stil);
         await _context.SaveChangesAsync();

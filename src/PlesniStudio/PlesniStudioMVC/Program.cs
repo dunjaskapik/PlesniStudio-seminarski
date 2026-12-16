@@ -7,8 +7,8 @@ using PlesniStudioMVC.Controllers;
 
 var builder = WebApplication.CreateBuilder(args);
 
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection") 
-?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
+    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' not found.");
 
 builder.Services.AddDbContext<PlesniStudioDbContext>(options => options.UseSqlServer(connectionString));
 
@@ -34,6 +34,7 @@ builder.Services.AddScoped<GrupaService>();
 builder.Services.AddScoped<TreningService>();
 builder.Services.AddScoped<PrijavaNaTreningService>();
 builder.Services.AddScoped<ClanarinaService>();
+builder.Services.AddScoped<KorisnikService>();
 
 var app = builder.Build();
 

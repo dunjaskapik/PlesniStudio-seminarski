@@ -1,8 +1,12 @@
-@model IEnumerable<PlesniStudioDAL.Entities.Grupa>
+@model IEnumerable<PlesniStudioMVC.Models.GrupaViewModel>
 
 @{
     ViewData["Title"] = "Grupe";
-    bool mozeUredjivati = User.IsInRole("Admin") || User.IsInRole("Trener");
+    bool jeAdmin = User.IsInRole("Admin");
+    bool jeTrener = User.IsInRole("Trener");
+    var mojeGrupeIds = ViewBag.MojeGrupeIds as HashSet<int> ?? new HashSet<int>();
+    bool mozeUredjivatiBiloSta = jeAdmin || jeTrener;
+
 }
 
 <h1>Grupe</h1>
@@ -12,7 +16,7 @@
     <div class="alert alert-danger">@error</div>
 }
 
-@if (mozeUredjivati)
+@if (jeAdmin)
 {
     <p>
         <a asp-action="Create" class="btn btn-primary">Nova grupa</a>
@@ -28,7 +32,7 @@
             <th>Max kapacitet</th>
             <th>Mesečna cena</th>
             <th>Aktivna</th>
-            @if (mozeUredjivati)
+            @if (mozeUredjivatiBiloSta)
             {
                 <th></th>
             }
@@ -37,18 +41,22 @@
     <tbody>
         @foreach (var grupa in Model)
         {
+            bool mozeIzmenitiGrupu = jeAdmin || (jeTrener && mojeGrupeIds.Contains(grupa.Id));
             <tr>
                 <td>@grupa.Naziv</td>
-                <td>@grupa.PlesniStil?.Naziv</td>
-                <td>@(grupa.Trener is not null ? $"{grupa.Trener.Ime} {grupa.Trener.Prezime}".Trim() : "")</td>
+                <td>@grupa.PlesniStilNaziv</td>
+                <td>@(grupa.TrenerPrikaz == "-" ? "" : grupa.TrenerPrikaz)</td>
                 <td>@grupa.MaxKapacitet</td>
                 <td>@grupa.MesecnaCena</td>
                 <td>@(grupa.Aktivna ? "Da" : "Ne")</td>
-                @if (mozeUredjivati)
+                @if (mozeUredjivatiBiloSta)
                 {
                     <td class="text-end">
+                        @if (mozeIzmenitiGrupu)
+                        {
                         <a asp-action="Edit" asp-route-id="@grupa.Id" class="btn btn-sm btn-warning">Izmeni</a>
-                        @if (User.IsInRole("Admin"))
+                        }
+                        @if (jeAdmin)
                         {
                             <form asp-action="Delete" asp-route-id="@grupa.Id" method="post" class="d-inline" onsubmit="return confirm('Da li sigurno želite da obrišete ovu grupu?');">
                                 <button type="submit" class="btn btn-sm btn-danger">Obriši</button>

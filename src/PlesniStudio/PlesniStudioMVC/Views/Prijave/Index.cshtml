@@ -1,4 +1,4 @@
-@model IEnumerable<PlesniStudioDAL.Entities.PrijavaNaTrening>
+@model IEnumerable<PlesniStudioMVC.Models.PrijavaViewModel>
 
 @{
     ViewData["Title"] = "Prijave na trening";
@@ -11,11 +11,12 @@
 {
     <div class="alert alert-danger">@error</div>
 }
-
+@if (User.IsInRole("Admin") || User.IsInRole("Clan"))
+{
 <p>
     <a asp-action="Create" class="btn btn-primary">Nova prijava</a>
 </p>
-
+}
 <form asp-action="Index" method="get" class="row g-2 mb-3">
     <div class="col-md-5">
         <select name="treningId" asp-items="ViewBag.FilterTreninzi" class="form-select">
@@ -44,33 +45,36 @@
             <th>Trening</th>
             <th>Vreme prijave</th>
             <th>Status</th>
-            <th></th>
+            @if (mozeUredjivati)
+            {
+                <th></th>
+            }
         </tr>
     </thead>
     <tbody>
         @foreach (var prijava in Model)
         {
             <tr>
-                <td>@(prijava.Clan is not null ? $"{prijava.Clan.Ime} {prijava.Clan.Prezime}".Trim() : prijava.ClanId)</td>
-                <td>@prijava.Trening?.Grupa?.Naziv</td>
-                <td>@(prijava.Trening is not null ? $"{prijava.Trening.DatumVremePocetka:dd.MM.yyyy HH:mm} ({prijava.Trening.Sala})" : "")</td>
+                <td>@prijava.ClanPrikaz</td>
+                <td>@prijava.GrupaNaziv</td>
+                <td>@($"{prijava.DatumVremePocetka:dd.MM.yyyy HH:mm} ({prijava.Sala})")</td>
                 <td>@prijava.VremePrijave.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</td>
                 <td>@prijava.Status</td>
                 @if (mozeUredjivati)
                 {
-                <td class="text-end">
-                    <form asp-action="PromeniStatus"asp-route-id="@prijava.Id" method="post" class="d-inline">
-                        <select name="status" class="form-select form-select-sm d-inline w-auto">
-                            <option value="Prijavljen" selected="@(prijava.Status == "Prijavljen")">Prijavljen</option>
-                            <option value="Prisutan" selected="@(prijava.Status == "Prisutan")">Prisutan</option>
-                            <option value="Otkazano" selected="@(prijava.Status == "Otkazano")">Otkazano</option>
-                        </select>
-                        <button type="submit" class="btn btn-sm btn-secondary">Sačuvaj</button>
+                    <td class="text-end">
+                        <form asp-action="PromeniStatus" asp-route-id="@prijava.Id" method="post" class="d-inline">
+                            <select name="status" class="form-select form-select-sm d-inline w-auto">
+                                <option value="Prijavljen" selected="@(prijava.Status == "Prijavljen")">Prijavljen</option>
+                                <option value="Prisutan" selected="@(prijava.Status == "Prisutan")">Prisutan</option>
+                                <option value="Otkazano" selected="@(prijava.Status == "Otkazano")">Otkazano</option>
+                            </select>
+                            <button type="submit" class="btn btn-sm btn-secondary">Sačuvaj</button>
                         </form>
-                    <form asp-action="Delete" asp-route-id="@prijava.Id" method="post" class="d-inline" onsubmit="return confirm('Da li sigurno želite da obrišete ovu prijavu?');">
-                        <button type="submit" class="btn btn-sm btn-danger">Obriši</button>
-                    </form>
-                </td>
+                        <form asp-action="Delete" asp-route-id="@prijava.Id" method="post" class="d-inline" onsubmit="return confirm('Da li sigurno želite da obrišete ovu prijavu?');">
+                            <button type="submit" class="btn btn-sm btn-danger">Obriši</button>
+                        </form>
+                    </td>
                 }
             </tr>
         }

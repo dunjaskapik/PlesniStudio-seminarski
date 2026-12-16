@@ -7,6 +7,7 @@
 <h1>Izmena treninga</h1>
 
 <form asp-action="Edit" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
     <input type="hidden" asp-for="Id" />
     <input type="hidden" name="grupaId" value="@ViewBag.GrupaId" />
 
@@ -37,3 +38,9 @@
     <button type="submit" class="btn btn-primary">Sačuvaj izmene</button>
     <a asp-action="Index" asp-route-grupaId="@ViewBag.GrupaId" class="btn btn-secondary">Nazad</a>
 </form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

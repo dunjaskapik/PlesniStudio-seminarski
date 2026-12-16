@@ -1,4 +1,4 @@
-@model IEnumerable<PlesniStudioDAL.Entities.Trening>
+@model IEnumerable<PlesniStudioMVC.Models.TreningViewModel>
 
 @{
     ViewData["Title"] = "Treninzi";
@@ -12,10 +12,16 @@
     <div class="alert alert-danger">@error</div>
 }
 
+@if (TempData["Success"] is string success)
+{
+    <div class="alert alert-success">@success</div>
+}
+
 @if (mozeUredjivati)
 {
-    <p>
+    <p class="d-flex flex-wrap gap-2">
         <a asp-action="Create" class="btn btn-primary">Novi trening</a>
+        <a asp-action="Generisi" class="btn btn-outline-primary">Generiši raspored</a>
     </p>
 }
 
@@ -50,15 +56,23 @@
         {
             <tr>
                 <td>@trening.DatumVremePocetka.ToString("dd.MM.yyyy HH:mm")</td>
-                <td>@trening.Grupa?.Naziv</td>
-                <td>@trening.Grupa?.PlesniStil?.Naziv</td>
+                <td>@trening.GrupaNaziv</td>
+                <td>@trening.PlesniStilNaziv</td>
                 <td>@trening.Sala</td>
                 <td>@trening.MaxBrojClanova</td>
                 @if (mozeUredjivati)
                 {
                     <td class="text-end">
-                        <a asp-action="Edit" asp-route-id="@trening.Id" class="btn btn-sm btn-warning">Izmeni</a>
-                        <form asp-action="Delete" asp-route-id="@trening.Id" method="post" class="d-inline" onsubmit="return confirm('Da li sigurno želite da obrišete ovaj trening?');">
+                        <a asp-action="Edit"
+                           asp-route-id="@trening.Id"
+                           asp-route-grupaId="@ViewBag.IzabranaGrupaId"
+                           class="btn btn-sm btn-warning">Izmeni</a>
+                        <form asp-action="Delete"
+                              asp-route-id="@trening.Id"
+                              asp-route-grupaId="@ViewBag.IzabranaGrupaId"
+                              method="post"
+                              class="d-inline"
+                              onsubmit="return confirm('Da li sigurno želite da obrišete ovaj trening?');">
                             <button type="submit" class="btn btn-sm btn-danger">Obriši</button>
                         </form>
                     </td>

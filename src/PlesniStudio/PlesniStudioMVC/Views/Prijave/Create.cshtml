@@ -1,28 +1,49 @@
-﻿@{
-    ViewData["Title"] = "Nova prijava na trening";
+﻿@model PlesniStudioMVC.Models.PrijavaViewModel
+
+@{
+    ViewData["Title"] = "Mesečna prijava na grupu";
+    bool jeClan = User.IsInRole("Clan");
     var clanovi = ViewBag.Clanovi as SelectList;
-    var treninzi = ViewBag.Treninzi as SelectList;
+    var grupe = ViewBag.Grupe as SelectList;
 }
 
-<h1>Nova prijava na trening</h1>
+<h1>Mesečna prijava na grupu</h1>
+<p class="text-muted">Prijavom na grupu za izabrani mesec automatski se prijavljujete na sve zakazane termine te grupe u tom mesecu.</p>
 
 <form asp-action="Create" method="post">
-    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    @if (!jeClan)
+    {
+        <div class="mb-3">
+            <label asp-for="ClanId" class="form-label">Član</label>
+            <select asp-for="ClanId" asp-items="clanovi" class="form-select">
+                <option value="">-- Izaberi člana --</option>
+            </select>
+            <span asp-validation-for="ClanId" class="text-danger"></span>
+        </div>
+    }
 
     <div class="mb-3">
-        <label asp-for="ClanId" class="form-label">Član</label>
-        <select asp-for="ClanId" asp-items="clanovi" class="form-select">
-            <option value="">--Izaberi člana--</option>
+        <label asp-for="GrupaId" class="form-label">Grupa</label>
+        <select asp-for="GrupaId" asp-items="grupe" class="form-select">
+            <option value="">-- Izaberi grupu --</option>
         </select>
+        <span asp-validation-for="GrupaId" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
-        <label asp-for="TreningId" class="form-label">Trening</label>
-        <select asp-for="TreningId" asp-items="treninzi" class="form-select">
-            <option value="">--Izaberi trening--</option>
-        </select>
+        <label asp-for="Mesec" class="form-label">Mesec</label>
+        <input asp-for="Mesec" type="month" class="form-control" />
+        <span asp-validation-for="Mesec" class="text-danger"></span>
     </div>
 
-    <button type="submit" class="btn btn-primary">Prijavi</button>
+    <button type="submit" class="btn btn-primary">Prijavi za mesec</button>
     <a asp-action="Index" class="btn btn-secondary">Nazad</a>
 </form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

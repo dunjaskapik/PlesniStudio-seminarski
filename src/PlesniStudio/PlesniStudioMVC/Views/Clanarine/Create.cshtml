@@ -2,6 +2,7 @@
 
 @{
     ViewData["Title"] = "Nova članarina";
+    bool jeClan = User.IsInRole("Clan");
     var clanovi = ViewBag.Clanovi as SelectList;
     var grupe = ViewBag.Grupe as SelectList;
 }
@@ -10,6 +11,8 @@
 <form asp-action="Create" method="post">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
+    @if (!jeClan)
+    {
     <div class="mb-3">
         <label asp-for="ClanId" class="form-label">Član</label>
         <select asp-for="ClanId" asp-items="clanovi" class="form-select">
@@ -17,7 +20,7 @@
         </select>
         <span asp-validation-for="ClanId" class="text-danger"></span>
     </div>
-
+    }
     <div class="mb-3">
         <label asp-for="GrupaId" class="form-label">Grupa</label>
         <select asp-for="GrupaId" asp-items="grupe" class="form-select">
